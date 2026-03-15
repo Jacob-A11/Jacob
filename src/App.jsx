@@ -159,7 +159,7 @@ const projects = [
     live: "https://asurint.com/",
     image: images.asurint,
     images: [images.asurint],
-    categories: ["Enterprise", "Performance", "Accessibility"],
+    categories: ["Enterprise", "SaaS"],
     problem:
       "The site needed to explain a broad compliance-heavy screening platform without overwhelming users or weakening technical SEO and performance.",
     changed:
@@ -174,7 +174,7 @@ const projects = [
     live: "https://www.enthought.com/",
     image: images.enthought,
     images: [images.enthought],
-    categories: ["B2B", "Performance"],
+    categories: ["Enterprise", "B2B", "AI"],
     problem:
       "The product story needed a better bridge between marketing pages and deeper technical documentation for R&D-oriented buyers.",
     changed:
@@ -183,6 +183,21 @@ const projects = [
     outcome:
       "The experience became easier to navigate and more coherent for technical decision-makers evaluating the platform.",
     summary: "A more connected content journey with stronger structure, metadata, and performance-aware delivery.",
+  },
+  {
+    title: "Public Goods",
+    live: "https://www.publicgoods.com/",
+    image: images.publicGoods,
+    images: [images.publicGoods],
+    categories: ["eCommerce"],
+    problem:
+      "The storefront needed to preserve a minimalist premium brand feel while still supporting product discovery and shopping clarity at scale.",
+    changed:
+      "I refined layout rhythm, category flow, and browsing clarity so the experience stayed visually clean while improving how shoppers moved through the catalog.",
+    stack: ["React", "Next.js", "Frontend Architecture", "Brand Systems", "Commerce UX"],
+    outcome:
+      "The experience better balanced brand polish with usability and supported a cleaner path through products.",
+    summary: "Minimalist commerce UX refined through better category flow, browsing clarity, and stronger brand-to-usability alignment.",
   },
   {
     title: "Totally Totes Moving Boxes",
@@ -219,7 +234,7 @@ const projects = [
     live: "https://navify.roche.com/",
     image: images.navify,
     images: [images.navify],
-    categories: ["Healthcare", "Enterprise"],
+    categories: ["Healthcare", "Enterprise", "SaaS", "B2B"],
     problem:
       "The platform needed clearer navigation and hierarchy across multiple digital healthcare solutions and product areas.",
     changed:
@@ -234,7 +249,7 @@ const projects = [
     live: "https://www.loopreturns.com/",
     image: images.loopReturns,
     images: [images.loopReturns],
-    categories: ["SaaS", "eCommerce"],
+    categories: ["SaaS", "B2B", "eCommerce"],
     problem:
       "Returns and post-purchase operations are inherently complex, and the product needed to feel intuitive and commercially valuable rather than heavy or overly technical.",
     changed:
@@ -243,21 +258,6 @@ const projects = [
     outcome:
       "The platform became easier to evaluate and felt more approachable despite the operational depth of the product.",
     summary: "A complex operational product translated into a clearer SaaS experience with stronger workflow communication.",
-  },
-  {
-    title: "Public Goods",
-    live: "https://www.publicgoods.com/",
-    image: images.publicGoods,
-    images: [images.publicGoods],
-    categories: ["eCommerce"],
-    problem:
-      "The storefront needed to preserve a minimalist premium brand feel while still supporting product discovery and shopping clarity at scale.",
-    changed:
-      "I refined layout rhythm, category flow, and browsing clarity so the experience stayed visually clean while improving how shoppers moved through the catalog.",
-    stack: ["React", "Next.js", "Frontend Architecture", "Brand Systems", "Commerce UX"],
-    outcome:
-      "The experience better balanced brand polish with usability and supported a cleaner path through products.",
-    summary: "Minimalist commerce UX refined through better category flow, browsing clarity, and stronger brand-to-usability alignment.",
   },
 ];
 
@@ -320,6 +320,8 @@ const skills = [
   { name: "REST", category: "Backend and APIs", icon: SiSwagger },
   { name: "RESTful API", category: "Backend and APIs", icon: SiSwagger },
   { name: "GraphQL", category: "Backend and APIs", icon: SiGraphql },
+  { name: "Supabase", category: "Platform and Delivery", icon: SiSupabase },
+  { name: "Redis", category: "Platform and Delivery", icon: SiRedis },
   { name: "Docker", category: "Platform and Delivery", icon: SiDocker },
   { name: "AWS", category: "Platform and Delivery", icon: Cloud },
   { name: "Lambda", category: "Platform and Delivery", icon: Zap },
@@ -329,8 +331,6 @@ const skills = [
   { name: "Airflow", category: "Platform and Delivery", icon: SiApacheairflow },
   { name: "PostgreSQL", category: "Platform and Delivery", icon: SiPostgresql },
   { name: "MongoDB", category: "Platform and Delivery", icon: SiMongodb },
-  { name: "Supabase", category: "Platform and Delivery", icon: SiSupabase },
-  { name: "Redis", category: "Platform and Delivery", icon: SiRedis },
   { name: "Stripe", category: "Commerce and Content", icon: SiStripe },
   { name: "Sanity", category: "Commerce and Content", icon: SiSanity },
   { name: "Contentful", category: "Commerce and Content", icon: SiContentful },
