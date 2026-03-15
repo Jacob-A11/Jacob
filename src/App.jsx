@@ -613,7 +613,7 @@ function HeroStat({ label, value, isDark }) {
 function HeroSection({ isDark }) {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 pt-14 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:pb-28 lg:pt-20">
-      <Reveal className="space-y-8">
+      <Reveal className="order-2 space-y-8 lg:order-1">
         <div className="space-y-4">
           <div className={`text-sm font-semibold uppercase tracking-[0.22em] ${isDark ? "text-white/72" : "text-zinc-900"}`} style={{ fontFamily: '"Trebuchet MS", "Segoe UI", sans-serif' }}>
             Hello, <span className="text-[#0ea5a4]">my name is</span>
@@ -659,7 +659,7 @@ function HeroSection({ isDark }) {
         </div>
       </Reveal>
 
-      <Reveal delay={0.08} className="relative">
+      <Reveal delay={0.08} className="order-1 relative lg:order-2">
         <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className={`absolute left-0 top-10 hidden rounded-full px-4 py-2 text-xs font-medium shadow-xl lg:block ${isDark ? "border border-white/10 bg-white/8 text-white/70" : "border border-black/10 bg-white text-zinc-700"}`}>
           Next.js + Python
         </motion.div>
