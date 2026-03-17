@@ -3,7 +3,7 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 function firstIp(value) {
-  if (!value) return "Unknown";
+  if (!value) return "";
   return String(value).split(",")[0].trim();
 }
 
@@ -20,6 +20,18 @@ export default async function handler(req, res) {
   }
 
   try {
+    if (!process.env.RESEND_API_KEY) {
+      return res.status(500).json({ error: "Missing RESEND_API_KEY" });
+    }
+
+    if (!process.env.RESEND_FROM_EMAIL) {
+      return res.status(500).json({ error: "Missing RESEND_FROM_EMAIL" });
+    }
+
+    if (!process.env.ALERT_TO_EMAIL) {
+      return res.status(500).json({ error: "Missing ALERT_TO_EMAIL" });
+    }
+
     const userAgent = req.headers["user-agent"] || "";
     if (isBot(userAgent)) {
       return res.status(204).end();
@@ -63,19 +75,23 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    const { error } = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL,
       to: process.env.ALERT_TO_EMAIL,
       subject,
       html,
     });
 
+    console.log("Resend data:", data);
+    console.log("Resend error:", error);
+
     if (error) {
       return res.status(500).json({ error: error.message || "Email send failed" });
     }
 
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, id: data?.id || null });
   } catch (error) {
+    console.error("visit-alert error:", error);
     return res.status(500).json({
       error: error instanceof Error ? error.message : "Unexpected error",
     });
