@@ -1,6 +1,6 @@
+import { useVisitAlert } from "./hooks/useVisitAlert";
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useVisitAlert } from "./hooks/useVisitAlert";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -62,8 +62,6 @@ import {
   SiVercel,
   SiWordpress,
 } from "react-icons/si";
-
-useVisitAlert();
 
 const images = {
   photo: "/assets/images/jacob-portrait.webp",
@@ -1245,10 +1243,14 @@ export default function PortfolioShowcase() {
   const [modalImageIndex, setModalImageIndex] = useState(0);
 
   const isDark = theme === "dark";
+  
+  useVisitAlert();
 
   useEffect(() => {
     runSmokeTests();
   }, []);
+
+  
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -1266,7 +1268,7 @@ export default function PortfolioShowcase() {
     if (typeof document === "undefined") return;
     document.title = "Jacob Arevalo | Senior Software Engineer Portfolio";
     const description = "Senior Software Engineer portfolio focused on SaaS, headless commerce, backend systems, frontend architecture, and AI-powered product work.";
-    const url = "https://jacob-a11.github.io/";
+    const url = "https://jacob-portfolio.site";
     const ogImage = images.photo;
     upsertMeta("name", "description", description);
     upsertMeta("property", "og:title", document.title);
