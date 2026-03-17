@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useVisitAlert } from "./hooks/useVisitAlert";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -61,6 +62,8 @@ import {
   SiVercel,
   SiWordpress,
 } from "react-icons/si";
+
+useVisitAlert();
 
 const images = {
   photo: "/assets/images/jacob-portrait.webp",
