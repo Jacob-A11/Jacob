@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
-export function useVisitAlert() {
+export function useload() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch("/api/visit-alert", {
+    fetch("/api/load", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

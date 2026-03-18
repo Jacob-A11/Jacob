@@ -1,4 +1,4 @@
-import { useVisitAlert } from "./hooks/useVisitAlert";
+import { useload } from "./hooks/useload";
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -1244,7 +1244,7 @@ export default function PortfolioShowcase() {
 
   const isDark = theme === "dark";
   
-  useVisitAlert();
+  useload();
 
   useEffect(() => {
     runSmokeTests();
