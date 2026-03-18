@@ -1042,7 +1042,7 @@ function SkillsSection({ isDark, activeSkillCategory, setActiveSkillCategory, fi
 
         <div>
           <div className={`text-sm leading-8 ${isDark ? "text-white/65" : "text-zinc-600"}`}>{activeDescription}</div>
-          <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="mt-8 grid grid-cols-3 gap-6 sm:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5">
             {filteredSkills.map((skill, index) => (
               <SkillTile key={skill.name} skill={skill} index={index} isDark={isDark} />
             ))}
