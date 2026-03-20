@@ -1012,7 +1012,7 @@ function SkillsSection({ isDark, activeSkillCategory, setActiveSkillCategory, fi
                   <Reveal delay={(index + 1) * 0.03} key={category.title}>
                     <button
                       type="button"
-                      onClick={() => setActiveSkillCategory(categoryF.title)}
+                      onClick={() => setActiveSkillCategory(category.title)}
                       className={`group w-full rounded-[24px] border p-4 text-left transition ${
                         active
                           ? isDark
