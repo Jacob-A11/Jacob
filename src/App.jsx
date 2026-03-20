@@ -638,7 +638,7 @@ function HeroSection({ isDark }) {
             </div>
           </div>
           <p className={`max-w-3xl text-base leading-8 sm:text-lg ${isDark ? "text-white/72" : "text-zinc-700"}`}>
-            I build high-performance SaaS platforms, headless commerce systems, and modern web applications using Next.js, Python, Node.js, Supabase, Redis, Stripe, and AI-powered integrations.
+            I build high-performance SaaS platforms, headless commerce systems, and modern web applications using React, Next.js, Python, Node.js, Supabase, Redis, Stripe, and AI-powered integrations.
           </p>
         </div>
 
