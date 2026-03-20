@@ -613,7 +613,7 @@ function HeroStat({ label, value, isDark }) {
 
 function HeroSection({ isDark }) {
   return (
-    <section className="mx-auto grid max-w-7xl min-h-screen items-center gap-16 px-5 pb-24 pt-14 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:pb-28 lg:pt-20">
+    <section className="mx-auto grid max-w-7xl min-h-[calc(100vh-5rem)] items-center gap-16 px-5 pb-24 pt-14 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:pb-28 lg:pt-20">
       <Reveal className="order-2 space-y-8 lg:order-1">
         <div className="space-y-4">
           <div className={`text-sm font-semibold uppercase tracking-[0.22em] ${isDark ? "text-white/72" : "text-zinc-900"}`} style={{ fontFamily: '"Trebuchet MS", "Segoe UI", sans-serif' }}>
