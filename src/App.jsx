@@ -966,92 +966,301 @@ function SkillTile({ skill, index, isDark }) {
   );
 }
 
-function SkillsSection({ isDark, activeSkillCategory, setActiveSkillCategory, filteredSkills }) {
-  const activeCapability = capabilityCategories.find((item) => item.title === activeSkillCategory);
-  const activeDescription = activeSkillCategory === "All"
-    ? "A curated view of the core tools I use across frontend systems, backend APIs, platform delivery, commerce, and AI product work."
-    : activeCapability?.description || "";
+function SkillCategoryDropdown({
+    isDark,
+    activeSkillCategory,
+    setActiveSkillCategory,
+  }) {
+    const [isOpen, setIsOpen] = useState(false);
 
-  return (
-    <section id="skills" className={`${isDark ? "bg-[#0a0a0d]" : "bg-[#f4f4f2]"} py-24`}>
-      <div className="mx-auto grid max-w-7xl items-start gap-16 px-5 sm:px-6 lg:grid-cols-[0.82fr_1.18fr]">
-        <Reveal>
-          <div className="lg:sticky lg:top-28">
-            <SectionTitle eyebrow="Skills" title="Technical Capabilities" description="" light={!isDark} />
-            <div className="mt-6 space-y-4">
-              <Reveal delay={0.01}>
-                <button
-                  type="button"
-                  onClick={() => setActiveSkillCategory("All")}
-                  className={`group w-full rounded-[24px] border p-4 text-left transition ${
-                    activeSkillCategory === "All"
-                      ? isDark
-                        ? "border-white/18 bg-white/10"
-                        : "border-black/15 bg-white"
-                      : isDark
-                      ? "border-white/10 bg-white/6 hover:bg-white/8"
-                      : "border-black/12 bg-[#fbf8f2] hover:bg-white"
+    const dropdownOptions = [
+      { title: "All", icon: Layers3 },
+      ...capabilityCategories,
+    ];
+
+    const selectedOption =
+      dropdownOptions.find((item) => item.title === activeSkillCategory) ||
+      dropdownOptions[0];
+
+    const SelectedIcon = selectedOption.icon;
+
+    return (
+      <div className="lg:hidden">
+        <div
+          className={`rounded-[22px] border backdrop-blur-xl transition ${
+            isDark
+              ? "border-white/10 bg-white/[0.05] shadow-[0_12px_32px_rgba(0,0,0,0.34)]"
+              : "border-black/10 bg-white/70 shadow-[0_12px_32px_rgba(15,23,42,0.08)]"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <div
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
+                  isDark ? "bg-white/10 text-white" : "bg-zinc-950 text-white"
+                }`}
+              >
+                <SelectedIcon className="h-5 w-5" />
+              </div>
+
+              <div className="min-w-0">
+                <div
+                  className={`truncate text-sm font-semibold ${
+                    isDark ? "text-white" : "text-zinc-950"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex gap-4">
-                      <div className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
-                        <Layers3 className="h-5 w-5" />
-                      </div>
-                      <div className={`text-base font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>All</div>
-                    </div>
-                    <ChevronRight className={`mt-1 h-5 w-5 transition ${activeSkillCategory === "All" ? (isDark ? "text-white" : "text-zinc-950") : isDark ? "text-white/45 group-hover:text-white" : "text-zinc-400 group-hover:text-zinc-900"}`} />
-                  </div>
-                </button>
-              </Reveal>
-
-              {capabilityCategories.map((category, index) => {
-                const Icon = category.icon;
-                const active = activeSkillCategory === category.title;
-                return (
-                  <Reveal delay={(index + 1) * 0.03} key={category.title}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveSkillCategory(category.title)}
-                      className={`group w-full rounded-[24px] border p-4 text-left transition ${
-                        active
-                          ? isDark
-                            ? "border-white/18 bg-white/10"
-                            : "border-black/15 bg-white"
-                          : isDark
-                          ? "border-white/10 bg-white/6 hover:bg-white/8"
-                          : "border-black/12 bg-[#fbf8f2] hover:bg-white"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex gap-4">
-                          <div className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
-                            <Icon className="h-5 w-5" />
-                          </div>
-                          <div className={`text-base font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>{category.title}</div>
-                        </div>
-                        <ChevronRight className={`mt-1 h-5 w-5 transition ${active ? (isDark ? "text-white" : "text-zinc-950") : isDark ? "text-white/45 group-hover:text-white" : "text-zinc-400 group-hover:text-zinc-900"}`} />
-                      </div>
-                    </button>
-                  </Reveal>
-                );
-              })}
+                  {selectedOption.title}
+                </div>
+              </div>
             </div>
-          </div>
-        </Reveal>
 
-        <div>
-          <div className={`text-sm leading-8 ${isDark ? "text-white/65" : "text-zinc-600"}`}>{activeDescription}</div>
-          <div className="mt-8 grid grid-cols-3 gap-6 sm:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5">
-            {filteredSkills.map((skill, index) => (
-              <SkillTile key={skill.name} skill={skill} index={index} isDark={isDark} />
-            ))}
-          </div>
+            <ChevronRight
+              className={`h-4 w-4 shrink-0 transition ${
+                isOpen ? "rotate-90" : "rotate-0"
+              } ${isDark ? "text-white/75" : "text-zinc-500"}`}
+            />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {isOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div
+                  className={`mx-3 mb-3 rounded-[18px] border backdrop-blur-xl ${
+                    isDark
+                      ? "border-white/10 bg-white/[0.04]"
+                      : "border-black/8 bg-white/80"
+                  }`}
+                >
+                  {dropdownOptions.map((option, index) => {
+                    const Icon = option.icon;
+                    const active = activeSkillCategory === option.title;
+
+                    return (
+                      <button
+                        key={option.title}
+                        type="button"
+                        onClick={() => {
+                          setActiveSkillCategory(option.title);
+                          setIsOpen(false);
+                        }}
+                        className={`flex w-full items-center gap-3 px-4 py-3 text-left transition ${
+                          index !== dropdownOptions.length - 1
+                            ? isDark
+                              ? "border-b border-white/6"
+                              : "border-b border-black/6"
+                            : ""
+                        } ${
+                          active
+                            ? isDark
+                              ? "bg-white/10 text-white"
+                              : "bg-zinc-950 text-white"
+                            : isDark
+                            ? "text-white/82 hover:bg-white/6"
+                            : "text-zinc-800 hover:bg-black/[0.03]"
+                        }`}
+                      >
+                        <div
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                            active
+                              ? "bg-white/12 text-white"
+                              : isDark
+                              ? "bg-white/8 text-white"
+                              : "bg-zinc-100 text-zinc-800"
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </div>
+
+                        <span className="text-sm font-medium">{option.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
-    </section>
-  );
-}
+    );
+  }
+
+  function SkillsSection({
+    isDark,
+    activeSkillCategory,
+    setActiveSkillCategory,
+    filteredSkills,
+  }) {
+    const activeCapability = capabilityCategories.find(
+      (item) => item.title === activeSkillCategory
+    );
+
+    const activeDescription =
+      activeSkillCategory === "All"
+        ? "A curated view of the core tools I use across frontend systems, backend APIs, platform delivery, commerce, and AI product work."
+        : activeCapability?.description || "";
+
+    return (
+      <section
+        id="skills"
+        className={`${isDark ? "bg-[#0a0a0d]" : "bg-[#f4f4f2]"} py-24`}
+      >
+        <div className="mx-auto grid max-w-7xl items-start gap-16 px-5 sm:px-6 lg:grid-cols-[0.82fr_1.18fr]">
+          <Reveal>
+            <div className="lg:sticky lg:top-28">
+              <SectionTitle
+                eyebrow="Skills"
+                title="Technical Capabilities"
+                description=""
+                light={!isDark}
+              />
+
+              <div className="mt-6">
+                <SkillCategoryDropdown
+                  isDark={isDark}
+                  activeSkillCategory={activeSkillCategory}
+                  setActiveSkillCategory={setActiveSkillCategory}
+                />
+              </div>
+
+              <div className="mt-6 hidden space-y-4 lg:block">
+                <Reveal delay={0.01}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSkillCategory("All")}
+                    className={`group w-full rounded-[24px] border p-4 text-left transition ${
+                      activeSkillCategory === "All"
+                        ? isDark
+                          ? "border-white/18 bg-white/10"
+                          : "border-black/15 bg-white"
+                        : isDark
+                        ? "border-white/10 bg-white/6 hover:bg-white/8"
+                        : "border-black/12 bg-[#fbf8f2] hover:bg-white"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex gap-4">
+                        <div
+                          className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
+                            isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"
+                          }`}
+                        >
+                          <Layers3 className="h-5 w-5" />
+                        </div>
+                        <div
+                          className={`text-base font-semibold ${
+                            isDark ? "text-white" : "text-zinc-950"
+                          }`}
+                        >
+                          All
+                        </div>
+                      </div>
+                      <ChevronRight
+                        className={`mt-1 h-5 w-5 transition ${
+                          activeSkillCategory === "All"
+                            ? isDark
+                              ? "text-white"
+                              : "text-zinc-950"
+                            : isDark
+                            ? "text-white/45 group-hover:text-white"
+                            : "text-zinc-400 group-hover:text-zinc-900"
+                        }`}
+                      />
+                    </div>
+                  </button>
+                </Reveal>
+
+                {capabilityCategories.map((category, index) => {
+                  const Icon = category.icon;
+                  const active = activeSkillCategory === category.title;
+
+                  return (
+                    <Reveal delay={(index + 1) * 0.03} key={category.title}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveSkillCategory(category.title)}
+                        className={`group w-full rounded-[24px] border p-4 text-left transition ${
+                          active
+                            ? isDark
+                              ? "border-white/18 bg-white/10"
+                              : "border-black/15 bg-white"
+                            : isDark
+                            ? "border-white/10 bg-white/6 hover:bg-white/8"
+                            : "border-black/12 bg-[#fbf8f2] hover:bg-white"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex gap-4">
+                            <div
+                              className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
+                                isDark
+                                  ? "bg-white text-zinc-950"
+                                  : "bg-zinc-950 text-white"
+                              }`}
+                            >
+                              <Icon className="h-5 w-5" />
+                            </div>
+                            <div
+                              className={`text-base font-semibold ${
+                                isDark ? "text-white" : "text-zinc-950"
+                              }`}
+                            >
+                              {category.title}
+                            </div>
+                          </div>
+                          <ChevronRight
+                            className={`mt-1 h-5 w-5 transition ${
+                              active
+                                ? isDark
+                                  ? "text-white"
+                                  : "text-zinc-950"
+                                : isDark
+                                ? "text-white/45 group-hover:text-white"
+                                : "text-zinc-400 group-hover:text-zinc-900"
+                            }`}
+                          />
+                        </div>
+                      </button>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </Reveal>
+
+          <div>
+            <div
+              className={`text-sm leading-8 ${
+                isDark ? "text-white/65" : "text-zinc-600"
+              }`}
+            >
+              {activeDescription}
+            </div>
+
+            <div className="mt-6 grid grid-cols-3 gap-6 sm:mt-8 sm:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5">
+              {filteredSkills.map((skill, index) => (
+                <SkillTile
+                  key={skill.name}
+                  skill={skill}
+                  index={index}
+                  isDark={isDark}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
 function CertificationCard({ certification, index, isDark }) {
   return (
