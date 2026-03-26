@@ -535,7 +535,7 @@ function Header({ isDark, theme, setTheme, menuOpen, setMenuOpen, onLogoClick })
               <a href="#experience" className="transition hover:text-current">Experience</a>
               <a href="#skills" className="transition hover:text-current">Skills</a>
               <a href="#certifications" className="transition hover:text-current">Certifications</a>
-              <a href="#contact" className="transition hover:text-current">Collaboration</a>
+              {/* <a href="#contact" className="transition hover:text-current">Collaboration</a> */}
             </nav>
             <ThemeToggle isDark={isDark} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
           </div>
@@ -587,7 +587,7 @@ function Header({ isDark, theme, setTheme, menuOpen, setMenuOpen, onLogoClick })
                   ["Experience", "#experience"],
                   ["Skills", "#skills"],
                   ["Certifications", "#certifications"],
-                  ["Collaboration", "#contact"],
+                  // ["Collaboration", "#contact"],
                 ].map(([label, href]) => (
                   <a key={label} href={href} onClick={() => setMenuOpen(false)} className={`rounded-2xl px-4 py-3 ${isDark ? "bg-white/6" : "bg-white"}`}>
                     {label}
@@ -1296,65 +1296,176 @@ function CertificationsSection({ isDark }) {
   );
 }
 
-function ContactSection() {
-  return (
-    <section id="contact" className="relative overflow-hidden bg-[#050507] py-24 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.14),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(163,230,53,0.12),transparent_24%)]" />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal className="rounded-[34px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur">
-          <SectionEyebrow dark>Let's Work Together</SectionEyebrow>
-          <h2 className="mt-5 text-3xl font-semibold tracking-tight">Let’s build something scalable, modern, and high-impact</h2>
-          <p className="mt-5 max-w-md text-sm leading-8 text-white/65">Whether you need a SaaS platform, a headless website, a custom eCommerce solution, or AI-powered product features, I can help turn your vision into a reliable and high-performing digital product.</p>
-          <div className="mt-8 flex items-center gap-4 rounded-[28px] border border-white/10 bg-black/20 p-4">
-            <img src={images.photo} alt="Jacob Arevalo portrait" className="h-16 w-16 rounded-2xl object-cover" />
-            <div>
-              <div className="text-base font-semibold">Jacob Arevalo</div>
-              <div className="text-sm text-white/60">Senior Software Engineer</div>
-            </div>
-          </div>
-          <div className="mt-8 space-y-3 text-sm text-white/70">
-            {/* <div className="flex items-center gap-3 text-white/75">
-              <Mail className="h-4 w-4" />
-              Available for portfolio and product inquiries
-            </div> */}
-            <a href="https://github.com/Jacob-A11" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition hover:text-white">
-              <Github className="h-4 w-4" />
-              github.com/Jacob-A11
-            </a>
-            {/* <div className="flex items-center gap-3 text-white/70">
-              <MapPin className="h-4 w-4" />
-              Remote-friendly collaboration
-            </div> */}
-          </div>
-        </Reveal>
+// function ContactSection() {
+//   return (
+//     <section id="contact" className="relative overflow-hidden bg-[#050507] py-24 text-white">
+//       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.14),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(163,230,53,0.12),transparent_24%)]" />
+//       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
+//         <Reveal className="rounded-[34px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur">
+//           <SectionEyebrow dark>Let's Work Together</SectionEyebrow>
+//           <h2 className="mt-5 text-3xl font-semibold tracking-tight">Let’s build something scalable, modern, and high-impact</h2>
+//           <p className="mt-5 max-w-md text-sm leading-8 text-white/65">Whether you need a SaaS platform, a headless website, a custom eCommerce solution, or AI-powered product features, I can help turn your vision into a reliable and high-performing digital product.</p>
+//           <div className="mt-8 flex items-center gap-4 rounded-[28px] border border-white/10 bg-black/20 p-4">
+//             <img src={images.photo} alt="Jacob Arevalo portrait" className="h-16 w-16 rounded-2xl object-cover" />
+//             <div>
+//               <div className="text-base font-semibold">Jacob Arevalo</div>
+//               <div className="text-sm text-white/60">Senior Software Engineer</div>
+//             </div>
+//           </div>
+//           <div className="mt-8 space-y-3 text-sm text-white/70">
+//             {/* <div className="flex items-center gap-3 text-white/75">
+//               <Mail className="h-4 w-4" />
+//               Available for portfolio and product inquiries
+//             </div> */}
+//             <a href="https://github.com/Jacob-A11" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition hover:text-white">
+//               <Github className="h-4 w-4" />
+//               github.com/Jacob-A11
+//             </a>
+//             {/* <div className="flex items-center gap-3 text-white/70">
+//               <MapPin className="h-4 w-4" />
+//               Remote-friendly collaboration
+//             </div> */}
+//           </div>
+//         </Reveal>
 
-        <Reveal delay={0.08} className="rounded-[34px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
-              <div className="text-xs uppercase tracking-[0.2em] text-white/45">Focus areas</div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["SaaS", "Headless Web", "eCommerce", "Payments", "AI Features", "API Systems"].map((tag) => (
-                  <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/75">{tag}</span>
-                ))}
+//         <Reveal delay={0.08} className="rounded-[34px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur">
+//           <div className="grid gap-5 sm:grid-cols-2">
+//             <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
+//               <div className="text-xs uppercase tracking-[0.2em] text-white/45">Focus areas</div>
+//               <div className="mt-4 flex flex-wrap gap-2">
+//                 {["SaaS", "Headless Web", "eCommerce", "Payments", "AI Features", "API Systems"].map((tag) => (
+//                   <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/75">{tag}</span>
+//                 ))}
+//               </div>
+//             </div>
+//             <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
+//               <div className="text-xs uppercase tracking-[0.2em] text-white/45">Core stack</div>
+//               <div className="mt-4 space-y-3 text-sm text-white/75">
+//                 <div>Next.js / React / TypeScript</div>
+//                 <div>Python / Node.js / API delivery</div>
+//                 <div>Commerce / CMS / platform integration</div>
+//                 <div>Performance / SEO / scalable architecture</div>
+//               </div>
+//             </div>
+//           </div>
+//           <div className="mt-5 rounded-[28px] border border-white/10 bg-white/[0.03] p-6">
+//             <div className="text-xs uppercase tracking-[0.2em] text-white/45">Featured summary</div>
+//             <p className="mt-4 text-sm leading-8 text-white/70">I design and develop modern digital platforms where content, commerce, and application logic work together seamlessly. My background includes headless websites, high-performance eCommerce systems, and SaaS products shaped around product clarity and maintainable engineering.</p>
+//           </div>
+//         </Reveal>
+//       </div>
+//     </section>
+//   );
+// }
+
+function Footer({ isDark }) {
+  const navLinks = [
+    { label: "About", href: "#about" },
+    { label: "Work", href: "#work" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
+    { label: "Certifications", href: "#certifications" },
+    { label: "Top", href: "#top" },
+  ];
+
+  return (
+    <footer
+      id="contact"
+      className={`border-t ${
+        isDark
+          ? "border-white/10 bg-[#050507] text-white"
+          : "border-black/10 bg-white text-zinc-950"
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center gap-4">
+            <img
+              src={images.photo}
+              alt="Jacob Arevalo portrait"
+              className="h-14 w-14 rounded-2xl object-cover"
+            />
+            <div>
+              <div
+                className={`text-base font-semibold ${
+                  isDark ? "text-white" : "text-zinc-950"
+                }`}
+              >
+                Jacob Arevalo
               </div>
-            </div>
-            <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
-              <div className="text-xs uppercase tracking-[0.2em] text-white/45">Core stack</div>
-              <div className="mt-4 space-y-3 text-sm text-white/75">
-                <div>Next.js / React / TypeScript</div>
-                <div>Python / Node.js / API delivery</div>
-                <div>Commerce / CMS / platform integration</div>
-                <div>Performance / SEO / scalable architecture</div>
+              <div
+                className={`text-sm ${
+                  isDark ? "text-white/60" : "text-zinc-500"
+                }`}
+              >
+                Senior Software Engineer
+              </div>
+              <div
+                className={`mt-1 text-sm ${
+                  isDark ? "text-white/60" : "text-zinc-500"
+                }`}
+              >
+                Building scalable SaaS, commerce, and platform systems.
               </div>
             </div>
           </div>
-          <div className="mt-5 rounded-[28px] border border-white/10 bg-white/[0.03] p-6">
-            <div className="text-xs uppercase tracking-[0.2em] text-white/45">Featured summary</div>
-            <p className="mt-4 text-sm leading-8 text-white/70">I design and develop modern digital platforms where content, commerce, and application logic work together seamlessly. My background includes headless websites, high-performance eCommerce systems, and SaaS products shaped around product clarity and maintainable engineering.</p>
+
+          <div className="flex flex-col gap-4 lg:items-end">
+            <nav className="flex flex-wrap gap-2">
+              {navLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                    isDark
+                      ? "border-white/10 bg-white/6 text-white hover:bg-white/10"
+                      : "border-black/10 bg-white text-zinc-950 hover:bg-zinc-50"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://github.com/Jacob-A11"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                  isDark
+                    ? "border-white/10 bg-white/6 text-white hover:bg-white/10"
+                    : "border-black/10 bg-zinc-950 text-white hover:bg-zinc-800"
+                }`}
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+
+              <a
+                href="#work"
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                  isDark
+                    ? "border-white/10 bg-white/6 text-white hover:bg-white/10"
+                    : "border-black/10 bg-white text-zinc-950 hover:bg-zinc-50"
+                }`}
+              >
+                Selected Work
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div
+              className={`text-sm ${
+                isDark ? "text-white/45" : "text-zinc-500"
+              }`}
+            >
+              © {new Date().getFullYear()} Jacob Arevalo. All rights reserved.
+            </div>
           </div>
-        </Reveal>
+        </div>
       </div>
-    </section>
+    </footer>
   );
 }
 
@@ -1529,7 +1640,7 @@ export default function PortfolioShowcase() {
   };
 
   return (
-    <div className={`min-h-screen overflow-x-hidden transition-colors duration-300 ${isDark ? "bg-[#070709] text-white" : "bg-[#f4f4f2] text-zinc-950"}`}>
+    <div id="top" className={`min-h-screen overflow-x-hidden transition-colors duration-300 ${isDark ? "bg-[#070709] text-white" : "bg-[#f4f4f2] text-zinc-950"}`}>
       <div
         className={`pointer-events-none fixed inset-0 -z-10 ${isDark ? "opacity-[0.08]" : "opacity-[0.18]"}`}
         style={{
@@ -1549,8 +1660,9 @@ export default function PortfolioShowcase() {
         <ExperienceSection isDark={isDark} />
         <SkillsSection isDark={isDark} activeSkillCategory={activeSkillCategory} setActiveSkillCategory={setActiveSkillCategory} filteredSkills={filteredSkills} />
         <CertificationsSection isDark={isDark} />
-        <ContactSection />
       </main>
+
+      <Footer isDark={isDark} />
 
       <ProjectModal project={selectedProject} imageIndex={modalImageIndex} setImageIndex={setModalImageIndex} onClose={() => setSelectedProject(null)} isDark={isDark} />
     </div>
