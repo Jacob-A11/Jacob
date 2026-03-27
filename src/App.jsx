@@ -1,18 +1,23 @@
 import { useload } from "./hooks/useload";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowUpToLine,
   ArrowUpRight,
   BriefcaseBusiness,
   BrainCircuit,
+  ChevronLeft,
   ChevronRight,
   Cloud,
   Code2,
   Database,
   ExternalLink,
+  Eye,
   Github,
   Globe,
+  HeartPulse,
   Layers3,
+  LayoutGrid,
   Mail,
   MapPin,
   Menu,
@@ -66,12 +71,26 @@ import {
 const images = {
   photo: "/assets/images/jacob-portrait.webp",
   publicGoods: "/assets/images/public-goods.webp",
+  publicGoods2: "/assets/images/public-goods-2.webp",
+  publicGoods3: "/assets/images/public-goods-3.webp",
   loopReturns: "/assets/images/loop-returns.webp",
+  loopReturns2: "/assets/images/loop-returns-2.webp",
+  loopReturns3: "/assets/images/loop-returns-3.webp",
   asurint: "/assets/images/asurint.webp",
+  asurint2: "/assets/images/asurint-2.webp",
+  asurint3: "/assets/images/asurint-3.webp",
   enthought: "/assets/images/enthought.webp",
+  enthought2: "/assets/images/enthought-2.webp",
+  enthought3: "/assets/images/enthought-3.webp",
   rebolt: "/assets/images/rebolt.webp",
+  rebolt2: "/assets/images/rebolt-2.webp",
+  rebolt3: "/assets/images/rebolt-3.webp",
   navify: "/assets/images/navify.webp",
+  navify2: "/assets/images/navify-2.webp",
+  navify3: "/assets/images/navify-3.webp",
   totallyTotes: "/assets/images/totally-totes.webp",
+  totallyTotes2: "/assets/images/totally-totes-2.webp",
+  totallyTotes3: "/assets/images/totally-totes-3.webp",
 };
 
 const certificationImages = {
@@ -159,7 +178,7 @@ const projects = [
     title: "Asurint",
     live: "https://asurint.com/",
     image: images.asurint,
-    images: [images.asurint],
+    images: [images.asurint, images.asurint2, images.asurint3],
     categories: ["Enterprise", "SaaS"],
     problem:
       "The site needed to explain a broad compliance-heavy screening platform without overwhelming users or weakening technical SEO and performance.",
@@ -169,12 +188,15 @@ const projects = [
     outcome:
       "The platform read more clearly, supported stronger discoverability, and presented a technically complex product in a more convincing and usable way.",
     summary: "Enterprise platform work focused on clearer product communication, stronger structure, and performance-minded delivery.",
+    accent: "from-sky-400/30 via-cyan-300/8 to-slate-950/90",
+    imagePosition: "center top",
+    galleryFit: "contain",
   },
   {
     title: "Enthought",
     live: "https://www.enthought.com/",
     image: images.enthought,
-    images: [images.enthought],
+    images: [images.enthought, images.enthought2, images.enthought3],
     categories: ["Enterprise", "B2B", "AI"],
     problem:
       "The product story needed a better bridge between marketing pages and deeper technical documentation for R&D-oriented buyers.",
@@ -184,12 +206,15 @@ const projects = [
     outcome:
       "The experience became easier to navigate and more coherent for technical decision-makers evaluating the platform.",
     summary: "A more connected content journey with stronger structure, metadata, and performance-aware delivery.",
+    accent: "from-cyan-300/25 via-blue-400/10 to-slate-950/90",
+    imagePosition: "center top",
+    galleryFit: "contain",
   },
   {
     title: "Public Goods",
     live: "https://www.publicgoods.com/",
     image: images.publicGoods,
-    images: [images.publicGoods],
+    images: [images.publicGoods, images.publicGoods2, images.publicGoods3],
     categories: ["eCommerce"],
     problem:
       "The storefront needed to preserve a minimalist premium brand feel while still supporting product discovery and shopping clarity at scale.",
@@ -199,12 +224,15 @@ const projects = [
     outcome:
       "The experience better balanced brand polish with usability and supported a cleaner path through products.",
     summary: "Minimalist commerce UX refined through better category flow, browsing clarity, and stronger brand-to-usability alignment.",
+    accent: "from-amber-100/20 via-stone-200/10 to-zinc-950/95",
+    imagePosition: "center top",
+    galleryFit: "contain",
   },
   {
     title: "Totally Totes Moving Boxes",
     live: "https://www.totallytotesmovingboxesdfw.com/",
     image: images.totallyTotes,
-    images: [images.totallyTotes],
+    images: [images.totallyTotes, images.totallyTotes2, images.totallyTotes3],
     categories: ["eCommerce"],
     problem:
       "The ordering experience needed to feel more trustworthy and easier to complete for a real delivery-based moving-box rental workflow.",
@@ -214,12 +242,15 @@ const projects = [
     outcome:
       "The site supported a clearer path to purchase and presented the business as a more reliable and modern service experience.",
     summary: "A local commerce flow refined through better service clarity, checkout structure, and operational usability.",
+    accent: "from-emerald-300/20 via-teal-300/10 to-[#032b2b]/95",
+    imagePosition: "center top",
+    galleryFit: "contain",
   },
   {
     title: "Rebolt",
     live: "https://www.rebolt.ai/",
     image: images.rebolt,
-    images: [images.rebolt],
+    images: [images.rebolt, images.rebolt2, images.rebolt3],
     categories: ["AI", "SaaS", "B2B"],
     problem:
       "The product needed a clearer and more credible way to present AI capabilities so it felt like a real business tool rather than a vague concept.",
@@ -229,12 +260,15 @@ const projects = [
     outcome:
       "The site communicated value more directly and made the product easier to evaluate as a serious SaaS offering.",
     summary: "AI product positioning improved through better hierarchy, clearer use cases, and stronger product credibility.",
+    accent: "from-sky-300/20 via-indigo-400/10 to-zinc-950/95",
+    imagePosition: "center top",
+    galleryFit: "contain",
   },
   {
     title: "navify by Roche",
     live: "https://navify.roche.com/",
     image: images.navify,
-    images: [images.navify],
+    images: [images.navify, images.navify2, images.navify3],
     categories: ["Healthcare", "Enterprise", "SaaS", "B2B"],
     problem:
       "The platform needed clearer navigation and hierarchy across multiple digital healthcare solutions and product areas.",
@@ -244,12 +278,15 @@ const projects = [
     outcome:
       "The platform presented a more coherent product story and reduced friction in how users explored the solution ecosystem.",
     summary: "Healthcare platform UX strengthened through cleaner navigation, stronger structure, and more unified discovery paths.",
+    accent: "from-emerald-300/20 via-cyan-300/10 to-slate-950/95",
+    imagePosition: "center top",
+    galleryFit: "contain",
   },
   {
     title: "Loop Returns",
     live: "https://www.loopreturns.com/",
     image: images.loopReturns,
-    images: [images.loopReturns],
+    images: [images.loopReturns, images.loopReturns2, images.loopReturns3],
     categories: ["SaaS", "B2B", "eCommerce"],
     problem:
       "Returns and post-purchase operations are inherently complex, and the product needed to feel intuitive and commercially valuable rather than heavy or overly technical.",
@@ -259,8 +296,13 @@ const projects = [
     outcome:
       "The platform became easier to evaluate and felt more approachable despite the operational depth of the product.",
     summary: "A complex operational product translated into a clearer SaaS experience with stronger workflow communication.",
+    accent: "from-blue-300/20 via-cyan-300/10 to-slate-950/95",
+    imagePosition: "center top",
+    galleryFit: "contain",
   },
 ];
+
+const showcaseProjectTitles = ["Public Goods", "Asurint", "Rebolt", "navify by Roche", "Loop Returns"];
 
 const employmentHistory = [
   {
@@ -377,39 +419,44 @@ const certifications = [
     title: "Modern Web Development in Next.js",
     issuer: "Certificate Course in Next.js",
     image: certificationImages.nextjs,
-    description: "Validates practical experience building modern web applications with Next.js, including routing and production-ready delivery.",
   },
   {
     title: "Python Developer Certification",
     issuer: "CancanIT",
     image: certificationImages.python,
-    description: "Validates core Python development skills for backend services, automation, and practical software systems.",
   },
   {
     title: "Front-end Development with React",
     issuer: "IBM / Coursera",
     image: certificationImages.react,
-    description: "Covers component-based UI development, stateful interfaces, and frontend architecture with React.",
   },
   {
     title: "Node.js Services Developer",
     issuer: "OpenJS",
     image: certificationImages.node,
-    description: "Supports backend API development, service design, and production-oriented JavaScript server workflows.",
-  },
-  {
-    title: "AWS Certified Data Engineer – Associate",
-    issuer: "AWS",
-    image: certificationImages.aws,
-    description: "Demonstrates practical cloud data engineering skills around pipelines, storage, and scalable AWS delivery.",
   },
   {
     title: "Contentful Verified Skill",
     issuer: "Contentful",
     image: certificationImages.contentful,
-    description: "Confirms practical experience with structured content modeling and content operations in Contentful.",
   },
 ];
+
+
+const projectCategoryIcons = {
+  All: LayoutGrid,
+  Enterprise: BriefcaseBusiness,
+  SaaS: Layers3,
+  B2B: Workflow,
+  AI: BrainCircuit,
+  eCommerce: ShoppingBag,
+  Healthcare: HeartPulse,
+};
+
+function ProjectCategoryIcon({ category, className = "h-3.5 w-3.5" }) {
+  const Icon = projectCategoryIcons[category] || LayoutGrid;
+  return <Icon className={className} aria-hidden="true" />;
+}
 
 function filterProjects(list, category) {
   if (category === "All") return list;
@@ -535,7 +582,6 @@ function Header({ isDark, theme, setTheme, menuOpen, setMenuOpen, onLogoClick })
               <a href="#experience" className="transition hover:text-current">Experience</a>
               <a href="#skills" className="transition hover:text-current">Skills</a>
               <a href="#certifications" className="transition hover:text-current">Certifications</a>
-              {/* <a href="#contact" className="transition hover:text-current">Collaboration</a> */}
             </nav>
             <ThemeToggle isDark={isDark} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
           </div>
@@ -587,7 +633,6 @@ function Header({ isDark, theme, setTheme, menuOpen, setMenuOpen, onLogoClick })
                   ["Experience", "#experience"],
                   ["Skills", "#skills"],
                   ["Certifications", "#certifications"],
-                  // ["Collaboration", "#contact"],
                 ].map(([label, href]) => (
                   <a key={label} href={href} onClick={() => setMenuOpen(false)} className={`rounded-2xl px-4 py-3 ${isDark ? "bg-white/6" : "bg-white"}`}>
                     {label}
@@ -750,103 +795,226 @@ function AboutSection({ isDark }) {
   );
 }
 
-function ProjectRow({ project, index }) {
-  const reverse = index % 2 === 1;
+function ProjectShowcaseCard({ project, layout, onOpen }) {
   return (
-    <Reveal delay={index * 0.05}>
-      <div className="grid items-center gap-8 rounded-[34px] border border-white/10 bg-white/[0.04] p-5 shadow-[0_20px_80px_rgba(0,0,0,0.32)] backdrop-blur sm:p-8 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className={`${reverse ? "lg:order-2" : ""} space-y-5`}>
+    <article
+      className={`${layout.wrapper} group relative isolate overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.04] shadow-[0_30px_100px_rgba(0,0,0,0.48)] transition duration-500 hover:-translate-y-3 hover:rotate-0 hover:shadow-[0_45px_120px_rgba(0,0,0,0.58)] ${layout.height}`}
+    >
+      <img
+        src={project.image}
+        alt={`${project.title} cover`}
+        className="absolute inset-0 block h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+        style={{ objectPosition: project.imagePosition || "center top" }}
+        loading="lazy"
+        decoding="async"
+      />
+      <div className={`absolute inset-0 bg-gradient-to-b ${project.accent}`} />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,5,9,0.12)_0%,rgba(4,5,9,0.24)_34%,rgba(4,5,9,0.88)_100%)]" />
+
+      <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
           <div className="flex flex-wrap gap-2">
-            {project.categories.map((tag) => (
-              <span key={tag} className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-xs font-medium text-white/70">
+            {project.categories.slice(0, 2).map((tag) => (
+              <span key={tag} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/20 px-3 py-1 text-[11px] font-medium tracking-[0.18em] text-white/80 backdrop-blur-sm">
+                <ProjectCategoryIcon category={tag} className="h-3 w-3" />
                 {tag}
               </span>
             ))}
           </div>
-
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-2xl font-semibold text-white">{project.title}</h3>
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/10">
-                Visit
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/68">{project.summary}</p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/42">Problem</div>
-              <p className="mt-2 text-sm leading-7 text-white/64">{project.problem}</p>
-            </div>
-            <div>
-              <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/42">What I changed</div>
-              <p className="mt-2 text-sm leading-7 text-white/64">{project.changed}</p>
-            </div>
-          </div>
-
-          <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/42">Outcome</div>
-            <p className="mt-2 text-sm leading-7 text-white/64">{project.outcome}</p>
-          </div>
-
-          
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/20 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm transition hover:bg-black/40"
+          >
+            Live
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
 
-        <motion.a
-          href={project.live}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ y: -6, rotate: reverse ? -0.5 : 0.5 }}
-          transition={{ type: "spring", stiffness: 180, damping: 18 }}
-          className={`${reverse ? "lg:order-1" : ""} relative block`}
-        >
-          <div className="absolute inset-0 rounded-[28px] bg-gradient-to-br from-cyan-400/10 via-fuchsia-400/10 to-lime-300/10 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-zinc-950 p-3 shadow-2xl">
-            <div className="mb-3 flex items-center gap-2 px-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-white/30" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-            </div>
-            <div className="overflow-hidden rounded-[20px] border border-white/5 bg-white">
-              <img src={project.image} alt={`${project.title} preview`} className="h-[240px] w-full object-cover object-top sm:h-[300px] lg:h-[320px]" loading="lazy" decoding="async" />
-            </div>
+        <div className="space-y-3">
+          <div className="max-w-[92%]">
+            <h3 className="text-2xl font-semibold text-white sm:text-[1.75rem]">{project.title}</h3>
+            <p className="mt-3 max-w-[28rem] text-sm leading-7 text-white/70">{project.summary}</p>
           </div>
-        </motion.a>
+          <div className="flex items-center justify-between gap-4 text-[12px] uppercase tracking-[0.18em] text-white/52">
+            <span>{project.images.length} visuals</span>
+            <span className="text-white/68">View details</span>
+          </div>
+        </div>
       </div>
-    </Reveal>
+
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          className="pointer-events-auto inline-flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-black/25 text-white shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-md transition hover:scale-105 hover:bg-black/40"
+          aria-label={`View details for ${project.title}`}
+        >
+          <Eye className="h-5 w-5" />
+        </button>
+      </div>
+    </article>
   );
 }
 
-function WorkSection({ activeProjectCategory, setActiveProjectCategory, filteredProjects, projectCategories }) {
+function ProjectCatalogCard({ project, index, onOpen }) {
+  return (
+    <article className="group relative isolate overflow-hidden rounded-[30px] border border-white/10 bg-[#050507] shadow-[0_20px_80px_rgba(0,0,0,0.34)] transition duration-500 hover:-translate-y-2 hover:border-white/20 hover:shadow-[0_32px_90px_rgba(0,0,0,0.42)] [transform:translateZ(0)]">
+      <div className="relative aspect-[1.18/1] overflow-hidden bg-[#050507] leading-none">
+        <img
+          src={project.image}
+          alt={`${project.title} preview`}
+          className="absolute inset-0 block h-full w-full object-cover object-top"
+          style={{ objectPosition: project.imagePosition || "center top" }}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className={`absolute inset-0 bg-gradient-to-b ${project.accent}`} />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,5,10,0.08)_0%,rgba(3,5,10,0.14)_46%,rgba(3,5,10,0.78)_100%)]" />
+        <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
+          <div className="flex flex-wrap gap-2">
+            {project.categories.slice(0, 2).map((tag) => (
+              <span key={tag} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[11px] font-medium tracking-[0.18em] text-white/75 backdrop-blur-sm">
+                <ProjectCategoryIcon category={tag} className="h-3 w-3" />
+                {tag}
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/20 text-white/80 opacity-0 shadow-lg backdrop-blur-md transition group-hover:opacity-100 hover:scale-105"
+            aria-label={`View details for ${project.title}`}
+          >
+            <Eye className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="relative space-y-5 bg-[#050507] p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-xl font-semibold text-white">{project.title}</h3>
+            <p className="mt-3 text-sm leading-7 text-white/68">{project.summary}</p>
+          </div>
+          <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-white/56">
+            0{index + 1}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 border-t border-white/8 pt-4">
+          <div className="text-[12px] uppercase tracking-[0.18em] text-white/46">{project.images.length} images</div>
+          <div className="flex items-center gap-3">
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-white/80 transition hover:bg-white/[0.08]"
+            >
+              Live
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-zinc-950 transition hover:translate-x-0.5"
+            >
+              Details
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+
+function WorkSection({ activeProjectCategory, setActiveProjectCategory, filteredProjects, projectCategories, onOpenProject }) {
+  const [showAllProjects, setShowAllProjects] = useState(false);
+
+  const visibleProjects = useMemo(
+    () => (showAllProjects ? filteredProjects : filteredProjects.slice(0, 3)),
+    [filteredProjects, showAllProjects]
+  );
+
+  const canToggleProjects = filteredProjects.length > 3;
+
+  const handleCategoryClick = (category) => {
+    setActiveProjectCategory(category);
+    setShowAllProjects(false);
+  };
+
+  const handleToggleProjects = () => {
+    setShowAllProjects((current) => !current);
+  };
+
   return (
     <section id="work" className="relative overflow-hidden bg-[#050507] py-24 text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.12),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(34,211,238,0.12),transparent_26%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.12]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0)", backgroundSize: "26px 26px" }} />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <Reveal>
-          <SectionTitle light={false} eyebrow="Selected Work" title="Portfolio" description="" />
+          <SectionTitle
+            light={false}
+            eyebrow="Selected Work"
+            title="Portfolio"
+          />
         </Reveal>
+
         <Reveal delay={0.04} className="mt-8">
-          <div className="flex flex-wrap gap-3">
-            {projectCategories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveProjectCategory(category)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${activeProjectCategory === category ? "bg-white text-zinc-950" : "border border-white/10 bg-white/6 text-white/72 hover:bg-white/10"}`}
-              >
-                {category}
-              </button>
-            ))}
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+            <div className="flex flex-wrap gap-3">
+              {projectCategories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => handleCategoryClick(category)}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${activeProjectCategory === category ? "bg-white text-zinc-950" : "border border-white/10 bg-white/6 text-white/72 hover:bg-white/10"}`}
+                >
+                  <ProjectCategoryIcon category={category} className="h-3.5 w-3.5" />
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-start xl:justify-end">
+              <div className="rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs uppercase tracking-[0.22em] text-white/46">
+                {filteredProjects.length} project{filteredProjects.length > 1 ? "s" : ""}
+              </div>
+            </div>
           </div>
         </Reveal>
-        <div className="mt-12 space-y-8">
-          {filteredProjects.map((project, index) => (
-            <ProjectRow key={project.title} project={project} index={index} />
-          ))}
-        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`catalog-layout-${activeProjectCategory}-${showAllProjects ? 'expanded' : 'collapsed'}`}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-14"
+          >
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {visibleProjects.map((project, index) => (
+                <ProjectCatalogCard key={project.title} project={project} index={index} onOpen={onOpenProject} />
+              ))}
+            </div>
+
+            {canToggleProjects ? (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={handleToggleProjects}
+                  className="inline-flex min-w-[168px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 transition hover:-translate-y-0.5"
+                >
+                  {showAllProjects ? "View Less" : "View More"}
+                </button>
+              </div>
+            ) : null}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
@@ -1262,101 +1430,394 @@ function SkillCategoryDropdown({
     );
   }
 
-function CertificationCard({ certification, index, isDark }) {
+function CertificationCard({ certification, isDark }) {
   return (
-    <Reveal delay={index * 0.04}>
-      <div className={`rounded-[28px] border p-5 shadow-[0_16px_50px_rgba(15,23,42,0.06)] ${isDark ? "border-white/10 bg-white/6" : "border-black/10 bg-white"}`}>
-        <div className={`overflow-hidden rounded-[22px] border ${isDark ? "border-white/10 bg-white" : "border-black/8 bg-zinc-50"}`}>
-          <img src={certification.image} alt={`${certification.title} badge`} className="h-[220px] w-full object-contain bg-white p-4" loading="lazy" decoding="async" />
-        </div>
-        <div className="mt-5 space-y-2">
-          <div className={`text-base font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>{certification.title}</div>
-          <div className={`text-sm font-medium ${isDark ? "text-white/55" : "text-zinc-500"}`}>{certification.issuer}</div>
-          <p className={`text-sm leading-7 ${isDark ? "text-white/68" : "text-zinc-600"}`}>{certification.description}</p>
-        </div>
+    <article
+      className={`group relative w-[272px] shrink-0 overflow-hidden rounded-[28px] border p-5 shadow-[0_20px_60px_rgba(15,23,42,0.08)] transition duration-300 sm:w-[308px] ${
+        isDark ? "border-white/10 bg-white/[0.05] hover:bg-white/[0.07]" : "border-black/10 bg-white hover:bg-zinc-50"
+      }`}
+      data-cert-card
+    >
+      <div className={`overflow-hidden rounded-[22px] border ${isDark ? "border-white/10 bg-white" : "border-black/8 bg-zinc-50"}`}>
+        <img
+          src={certification.image}
+          alt={`${certification.title} badge`}
+          className="h-[180px] w-full object-contain bg-white p-4 transition duration-500 group-hover:scale-[1.02]"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
-    </Reveal>
+      <div className="mt-4 space-y-2">
+        <div className={`min-h-[3rem] text-sm font-semibold leading-6 sm:text-[15px] ${isDark ? "text-white" : "text-zinc-950"}`}>{certification.title}</div>
+        <div className={`text-xs font-medium uppercase tracking-[0.18em] ${isDark ? "text-white/45" : "text-zinc-500"}`}>{certification.issuer}</div>
+      </div>
+    </article>
   );
 }
 
 function CertificationsSection({ isDark }) {
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const resizeTimeoutRef = useRef(null);
+  const autoFrameRef = useRef(null);
+  const manualFrameRef = useRef(null);
+  const touchStartXRef = useRef(null);
+  const touchDeltaRef = useRef(0);
+  const strideRef = useRef(0);
+  const cycleWidthRef = useRef(0);
+  const currentXRef = useRef(0);
+  const pauseRef = useRef(false);
+  const manualAnimatingRef = useRef(false);
+  const [showControls, setShowControls] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const loopedCertifications = useMemo(() => [...certifications, ...certifications, ...certifications], []);
+  const originalCount = certifications.length;
+
+  const modulo = (value, divisor) => ((value % divisor) + divisor) % divisor;
+
+  const getNormalizedOffset = (position = currentXRef.current) => {
+    const cycleWidth = cycleWidthRef.current;
+    if (!cycleWidth) return 0;
+    return modulo(-position - cycleWidth, cycleWidth);
+  };
+
+  const normalizeX = (position) => {
+    const cycleWidth = cycleWidthRef.current;
+    if (!cycleWidth) return position;
+
+    let nextPosition = position;
+    while (nextPosition <= -cycleWidth * 2) nextPosition += cycleWidth;
+    while (nextPosition > -cycleWidth) nextPosition -= cycleWidth;
+    return nextPosition;
+  };
+
+  const updateActiveCertification = (position = currentXRef.current) => {
+    const stride = strideRef.current;
+    if (!stride || !originalCount) return;
+
+    const nextIndex = Math.round(getNormalizedOffset(position) / stride) % originalCount;
+    setActiveIndex(nextIndex);
+  };
+
+  const applyTrackPosition = (position) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const nextPosition = normalizeX(position);
+    currentXRef.current = nextPosition;
+    track.style.transform = `translate3d(${nextPosition}px, 0, 0)`;
+    updateActiveCertification(nextPosition);
+  };
+
+  const stopAutoFlow = () => {
+    if (autoFrameRef.current) {
+      window.cancelAnimationFrame(autoFrameRef.current);
+      autoFrameRef.current = null;
+    }
+  };
+
+  const stopManualAnimation = () => {
+    if (manualFrameRef.current) {
+      window.cancelAnimationFrame(manualFrameRef.current);
+      manualFrameRef.current = null;
+    }
+    manualAnimatingRef.current = false;
+  };
+
+  const startAutoFlow = () => {
+    const track = trackRef.current;
+    if (!track || !strideRef.current || !cycleWidthRef.current || autoFrameRef.current) return;
+
+    const speed = 22;
+    let previousTimestamp = null;
+
+    const tick = (timestamp) => {
+      if (previousTimestamp == null) previousTimestamp = timestamp;
+      const deltaSeconds = (timestamp - previousTimestamp) / 1000;
+      previousTimestamp = timestamp;
+
+      if (!pauseRef.current && !manualAnimatingRef.current) {
+        applyTrackPosition(currentXRef.current - speed * deltaSeconds);
+      }
+
+      autoFrameRef.current = window.requestAnimationFrame(tick);
+    };
+
+    autoFrameRef.current = window.requestAnimationFrame(tick);
+  };
+
+  const animateTrackTo = (targetPosition) => {
+    stopManualAnimation();
+    manualAnimatingRef.current = true;
+
+    const startPosition = currentXRef.current;
+    const duration = 420;
+    let startTimestamp = null;
+    const easeOut = (value) => 1 - Math.pow(1 - value, 3);
+
+    const step = (timestamp) => {
+      if (startTimestamp == null) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      const eased = easeOut(progress);
+
+      applyTrackPosition(startPosition + (targetPosition - startPosition) * eased);
+
+      if (progress < 1) {
+        manualFrameRef.current = window.requestAnimationFrame(step);
+      } else {
+        manualFrameRef.current = null;
+        manualAnimatingRef.current = false;
+        applyTrackPosition(targetPosition);
+      }
+    };
+
+    manualFrameRef.current = window.requestAnimationFrame(step);
+  };
+
+  const jumpToIndex = (targetIndex) => {
+    const stride = strideRef.current;
+    const cycleWidth = cycleWidthRef.current;
+    if (!stride || !cycleWidth || !originalCount) return;
+
+    const normalizedIndex = modulo(targetIndex, originalCount);
+    const basePosition = -cycleWidth - normalizedIndex * stride;
+    const candidates = [basePosition - cycleWidth, basePosition, basePosition + cycleWidth];
+    const closestPosition = candidates.reduce((closest, candidate) => {
+      return Math.abs(candidate - currentXRef.current) < Math.abs(closest - currentXRef.current) ? candidate : closest;
+    }, candidates[0]);
+
+    animateTrackTo(closestPosition);
+  };
+
+  const nudgeCertificationTrack = (direction) => {
+    const stride = strideRef.current;
+    if (!stride || !originalCount) return;
+
+    const currentIndex = Math.round(getNormalizedOffset() / stride) % originalCount;
+    const targetIndex = modulo(currentIndex + direction, originalCount);
+    jumpToIndex(targetIndex);
+  };
+
+  const measureTrack = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const cards = track.querySelectorAll("[data-cert-card]");
+    if (cards.length < 2) return;
+
+    const firstCard = cards[0];
+    const secondCard = cards[1];
+    const nextStride = secondCard
+      ? secondCard.offsetLeft - firstCard.offsetLeft
+      : firstCard.offsetWidth + 20;
+
+    if (!nextStride) return;
+
+    const previousCycleWidth = cycleWidthRef.current;
+    const previousOffset = previousCycleWidth ? getNormalizedOffset() : 0;
+
+    strideRef.current = nextStride;
+    cycleWidthRef.current = nextStride * originalCount;
+
+    const nextPosition = -cycleWidthRef.current - previousOffset;
+    applyTrackPosition(nextPosition);
+  };
+
+  useEffect(() => {
+    pauseRef.current = isPaused;
+  }, [isPaused]);
+
+  useEffect(() => {
+    measureTrack();
+
+    const handleResize = () => {
+      if (resizeTimeoutRef.current) window.clearTimeout(resizeTimeoutRef.current);
+      resizeTimeoutRef.current = window.setTimeout(() => {
+        measureTrack();
+      }, 80);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    if (typeof ResizeObserver !== "undefined" && viewportRef.current) {
+      const observer = new ResizeObserver(() => handleResize());
+      observer.observe(viewportRef.current);
+      viewportRef.current._certObserver = observer;
+    }
+
+    startAutoFlow();
+
+    return () => {
+      stopAutoFlow();
+      stopManualAnimation();
+      if (resizeTimeoutRef.current) window.clearTimeout(resizeTimeoutRef.current);
+      window.removeEventListener("resize", handleResize);
+      if (viewportRef.current?._certObserver) {
+        viewportRef.current._certObserver.disconnect();
+        delete viewportRef.current._certObserver;
+      }
+    };
+  }, []);
+
+  const pauseCarousel = () => {
+    setShowControls(true);
+    setIsPaused(true);
+  };
+
+  const resumeCarousel = () => {
+    setShowControls(false);
+    setIsPaused(false);
+  };
+
+  const handleBlurWithin = (event) => {
+    if (event.currentTarget.contains(event.relatedTarget)) return;
+    resumeCarousel();
+  };
+
+  const handleTouchStart = (event) => {
+    if (!event.touches?.length) return;
+    pauseCarousel();
+    touchStartXRef.current = event.touches[0].clientX;
+    touchDeltaRef.current = 0;
+  };
+
+  const handleTouchMove = (event) => {
+    if (!event.touches?.length || touchStartXRef.current == null) return;
+    touchDeltaRef.current = event.touches[0].clientX - touchStartXRef.current;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartXRef.current == null) return;
+
+    const delta = touchDeltaRef.current;
+    touchStartXRef.current = null;
+    touchDeltaRef.current = 0;
+
+    if (Math.abs(delta) > 40) {
+      nudgeCertificationTrack(delta < 0 ? 1 : -1);
+    }
+
+    resumeCarousel();
+  };
+
+  const edgeFadeClass = isDark
+    ? "from-[#09090c] via-[#09090c]/88 to-transparent"
+    : "from-white via-white/88 to-transparent";
+
   return (
     <section id="certifications" className={`${isDark ? "border-y border-white/8 bg-white/[0.03]" : "border-y border-black/5 bg-white"} py-24`}>
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <Reveal>
-          <SectionTitle eyebrow="Certifications" title="Professional Certifications" description="" light={!isDark} />
+          <SectionTitle eyebrow="Certifications" title="Professional Certifications" light={!isDark} />
         </Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {certifications.map((certification, index) => (
-            <CertificationCard key={certification.title} certification={certification} index={index} isDark={isDark} />
-          ))}
+
+        <div
+          className="relative mt-14"
+          onMouseEnter={pauseCarousel}
+          onMouseLeave={resumeCarousel}
+          onFocusCapture={pauseCarousel}
+          onBlurCapture={handleBlurWithin}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className={`pointer-events-none absolute inset-y-0 left-0 z-[2] hidden w-20 bg-gradient-to-r sm:block ${edgeFadeClass}`} />
+          <div className={`pointer-events-none absolute inset-y-0 right-0 z-[2] hidden w-20 bg-gradient-to-l sm:block ${edgeFadeClass}`} />
+
+          <motion.div
+            animate={{ opacity: showControls ? 1 : 0, scale: showControls ? 1 : 0.94, x: showControls ? 0 : -10 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute left-3 top-1/2 z-[3] hidden -translate-y-1/2 sm:block"
+          >
+            <button
+              type="button"
+              onClick={() => nudgeCertificationTrack(-1)}
+              className={`pointer-events-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/16 bg-black/58 text-white shadow-[0_14px_34px_rgba(0,0,0,0.34)] backdrop-blur-md transition duration-300 hover:scale-105 hover:bg-black/72 ${showControls ? "" : "pointer-events-none", isDark ? "text-white": "text-zinc-950"}`}
+              aria-label="Show previous certification"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+          </motion.div>
+
+          <motion.div
+            animate={{ opacity: showControls ? 1 : 0, scale: showControls ? 1 : 0.94, x: showControls ? 0 : 10 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute right-3 top-1/2 z-[3] hidden -translate-y-1/2 sm:block"
+          >
+            <button
+              type="button"
+              onClick={() => nudgeCertificationTrack(1)}
+              className={`pointer-events-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/16 bg-black/58 text-white shadow-[0_14px_34px_rgba(0,0,0,0.34)] backdrop-blur-md transition duration-300 hover:scale-105 hover:bg-black/72 ${showControls ? "" : "pointer-events-none", isDark ? "text-white": "text-zinc-950"}`}
+              aria-label="Show next certification"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </motion.div>
+
+          <div ref={viewportRef} className="overflow-hidden px-0 pb-2 pt-2 sm:px-8">
+            <div
+              ref={trackRef}
+              className="flex w-max items-stretch gap-5 will-change-transform"
+              style={{ transform: "translate3d(0,0,0)" }}
+            >
+              {loopedCertifications.map((certification, index) => (
+                <CertificationCard
+                  key={`${certification.title}-${index}`}
+                  certification={certification}
+                  isDark={isDark}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => nudgeCertificationTrack(-1)}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition sm:hidden ${isDark ? "border-white/10 bg-white/[0.06] text-white" : "border-black/10 bg-black/[0.04] text-zinc-950"}`}
+              aria-label="Show previous certification"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 backdrop-blur-md ${isDark ? "border-white/10 bg-white/[0.06]" : "border-black/10 bg-black/[0.04]"}`}>
+              {certifications.map((certification, index) => {
+                const isActive = activeIndex === index;
+                return (
+                  <button
+                    key={certification.title}
+                    type="button"
+                    onClick={() => jumpToIndex(index)}
+                    className={`rounded-full transition ${
+                      isActive
+                        ? isDark
+                          ? "h-2.5 w-2.5 bg-white sm:h-3 sm:w-3"
+                          : "h-2.5 w-2.5 bg-zinc-950 sm:h-3 sm:w-3"
+                        : isDark
+                        ? "h-2 w-2 bg-white/35 hover:bg-white/55"
+                        : "h-2 w-2 bg-zinc-400/45 hover:bg-zinc-500/75"
+                    }`}
+                    aria-label={`Show ${certification.title}`}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => nudgeCertificationTrack(1)}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition sm:hidden ${isDark ? "border-white/10 bg-white/[0.06] text-white" : "border-black/10 bg-black/[0.04] text-zinc-950"}`}
+              aria-label="Show next certification"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
-// function ContactSection() {
-//   return (
-//     <section id="contact" className="relative overflow-hidden bg-[#050507] py-24 text-white">
-//       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.14),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(163,230,53,0.12),transparent_24%)]" />
-//       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
-//         <Reveal className="rounded-[34px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur">
-//           <SectionEyebrow dark>Let's Work Together</SectionEyebrow>
-//           <h2 className="mt-5 text-3xl font-semibold tracking-tight">Let’s build something scalable, modern, and high-impact</h2>
-//           <p className="mt-5 max-w-md text-sm leading-8 text-white/65">Whether you need a SaaS platform, a headless website, a custom eCommerce solution, or AI-powered product features, I can help turn your vision into a reliable and high-performing digital product.</p>
-//           <div className="mt-8 flex items-center gap-4 rounded-[28px] border border-white/10 bg-black/20 p-4">
-//             <img src={images.photo} alt="Jacob Arevalo portrait" className="h-16 w-16 rounded-2xl object-cover" />
-//             <div>
-//               <div className="text-base font-semibold">Jacob Arevalo</div>
-//               <div className="text-sm text-white/60">Senior Software Engineer</div>
-//             </div>
-//           </div>
-//           <div className="mt-8 space-y-3 text-sm text-white/70">
-//             {/* <div className="flex items-center gap-3 text-white/75">
-//               <Mail className="h-4 w-4" />
-//               Available for portfolio and product inquiries
-//             </div> */}
-//             <a href="https://github.com/Jacob-A11" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition hover:text-white">
-//               <Github className="h-4 w-4" />
-//               github.com/Jacob-A11
-//             </a>
-//             {/* <div className="flex items-center gap-3 text-white/70">
-//               <MapPin className="h-4 w-4" />
-//               Remote-friendly collaboration
-//             </div> */}
-//           </div>
-//         </Reveal>
-
-//         <Reveal delay={0.08} className="rounded-[34px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur">
-//           <div className="grid gap-5 sm:grid-cols-2">
-//             <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
-//               <div className="text-xs uppercase tracking-[0.2em] text-white/45">Focus areas</div>
-//               <div className="mt-4 flex flex-wrap gap-2">
-//                 {["SaaS", "Headless Web", "eCommerce", "Payments", "AI Features", "API Systems"].map((tag) => (
-//                   <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/75">{tag}</span>
-//                 ))}
-//               </div>
-//             </div>
-//             <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
-//               <div className="text-xs uppercase tracking-[0.2em] text-white/45">Core stack</div>
-//               <div className="mt-4 space-y-3 text-sm text-white/75">
-//                 <div>Next.js / React / TypeScript</div>
-//                 <div>Python / Node.js / API delivery</div>
-//                 <div>Commerce / CMS / platform integration</div>
-//                 <div>Performance / SEO / scalable architecture</div>
-//               </div>
-//             </div>
-//           </div>
-//           <div className="mt-5 rounded-[28px] border border-white/10 bg-white/[0.03] p-6">
-//             <div className="text-xs uppercase tracking-[0.2em] text-white/45">Featured summary</div>
-//             <p className="mt-4 text-sm leading-8 text-white/70">I design and develop modern digital platforms where content, commerce, and application logic work together seamlessly. My background includes headless websites, high-performance eCommerce systems, and SaaS products shaped around product clarity and maintainable engineering.</p>
-//           </div>
-//         </Reveal>
-//       </div>
-//     </section>
-//   );
-// }
 
 function Footer({ isDark }) {
   const navLinks = [
@@ -1365,7 +1826,6 @@ function Footer({ isDark }) {
     { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
     { label: "Certifications", href: "#certifications" },
-    { label: "Top", href: "#top" },
   ];
 
   return (
@@ -1410,49 +1870,66 @@ function Footer({ isDark }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 lg:items-end">
-            <nav className="flex flex-wrap gap-2">
-              {navLinks.map((item) => (
+          <div className="flex flex-col gap-5 lg:items-end">
+            <div className="flex w-full flex-col gap-4 lg:items-end">
+              <div className="flex w-full items-center justify-between gap-3 lg:w-auto lg:min-w">
+                <nav className="flex flex-wrap items-center gap-3">
+                  {navLinks.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className={`group relative text-sm font-medium transition ${
+                        isDark ? "text-white/72 hover:text-white" : "text-zinc-700 hover:text-zinc-950"
+                      }`}
+                    >
+                      {item.label}
+                      <span
+                        className={`absolute inset-x-0 -bottom-1 h-px origin-left scale-x-100 transition duration-300 ${
+                          isDark ? "bg-white/40 group-hover:bg-white" : "bg-zinc-400 group-hover:bg-zinc-950"
+                        }`}
+                      />
+                    </a>
+                  ))}
+                </nav>
+
                 <a
-                  key={item.label}
-                  href={item.href}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                  href="#top"
+                  aria-label="Back to top"
+                  className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition ${
+                    isDark ? "text-white/68 hover:text-white" : "text-zinc-600 hover:text-zinc-950"
+                  }`}
+                >
+                  <ArrowUpToLine className="h-5 w-5" />
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://github.com/Jacob-A11"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                    isDark
+                      ? "border-white/10 bg-white/6 text-white hover:bg-white/10"
+                      : "border-black/10 bg-zinc-950 text-white hover:bg-zinc-800"
+                  }`}
+                >
+                  <Github className="h-4 w-4" />
+                  GitHub
+                </a>
+
+                <a
+                  href="#work"
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
                     isDark
                       ? "border-white/10 bg-white/6 text-white hover:bg-white/10"
                       : "border-black/10 bg-white text-zinc-950 hover:bg-zinc-50"
                   }`}
                 >
-                  {item.label}
+                  Selected Work
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
-              ))}
-            </nav>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="https://github.com/Jacob-A11"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                  isDark
-                    ? "border-white/10 bg-white/6 text-white hover:bg-white/10"
-                    : "border-black/10 bg-zinc-950 text-white hover:bg-zinc-800"
-                }`}
-              >
-                <Github className="h-4 w-4" />
-                GitHub
-              </a>
-
-              <a
-                href="#work"
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                  isDark
-                    ? "border-white/10 bg-white/6 text-white hover:bg-white/10"
-                    : "border-black/10 bg-white text-zinc-950 hover:bg-zinc-50"
-                }`}
-              >
-                Selected Work
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </div>
             </div>
 
             <div
@@ -1469,79 +1946,285 @@ function Footer({ isDark }) {
   );
 }
 
+
 function ProjectModal({ project, imageIndex, setImageIndex, onClose, isDark }) {
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+
   useEffect(() => {
     if (!project) return undefined;
     const onKeyDown = (event) => {
       if (event.key === "Escape") onClose();
+      if (event.key === "ArrowRight") {
+        setImageIndex((current) => (current + 1) % project.images.length);
+      }
+      if (event.key === "ArrowLeft") {
+        setImageIndex((current) => (current - 1 + project.images.length) % project.images.length);
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [project, onClose]);
+  }, [project, onClose, setImageIndex]);
+
+  useEffect(() => {
+    if (!project) return undefined;
+    if (isCarouselPaused || project.images.length <= 1) return undefined;
+
+    const interval = window.setInterval(() => {
+      setImageIndex((current) => (current + 1) % project.images.length);
+    }, 3000);
+
+    return () => window.clearInterval(interval);
+  }, [project, isCarouselPaused, setImageIndex]);
+
+  useEffect(() => {
+    if (!project) {
+      setIsCarouselPaused(false);
+    }
+  }, [project]);
+
+  const showPreviousImage = () => {
+    if (!project) return;
+    setImageIndex((current) => (current - 1 + project.images.length) % project.images.length);
+  };
+
+  const showNextImage = () => {
+    if (!project) return;
+    setImageIndex((current) => (current + 1) % project.images.length);
+  };
+
+  const carouselControlButton =
+    "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/16 bg-black/45 text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-md transition hover:bg-black/60";
+
+  const renderCarouselControls = (mobile = false) => (
+    <>
+      <div
+        className={`pointer-events-none absolute inset-y-0 left-0 right-0 z-[2] ${mobile ? "opacity-100" : "opacity-0 transition duration-300 group-hover/carousel:opacity-100 group-focus-within/carousel:opacity-100"}`}
+      >
+        <div className="flex h-full items-center justify-between px-3 sm:px-4">
+          <button
+            type="button"
+            onClick={showPreviousImage}
+            className={`pointer-events-auto ${carouselControlButton}`}
+            aria-label={`Show previous ${project.title} image`}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={showNextImage}
+            className={`pointer-events-auto ${carouselControlButton}`}
+            aria-label={`Show next ${project.title} image`}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-4 z-[2] flex justify-center px-4">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/42 px-3 py-2 backdrop-blur-md">
+          {project.images.map((item, index) => {
+            const isActive = imageIndex === index;
+            return (
+              <button
+                key={`${project.title}-indicator-${index}`}
+                type="button"
+                onClick={() => setImageIndex(index)}
+                className={`rounded-full transition ${isActive ? "h-2.5 w-2.5 bg-white" : "h-2 w-2 bg-white/35 hover:bg-white/55"}`}
+                aria-label={`Show ${project.title} image ${index + 1}`}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
 
   return (
     <AnimatePresence>
       {project && (
-        <motion.div className="fixed inset-0 z-[70] overflow-y-auto bg-black/70 px-4 py-8 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+        <motion.div
+          className="fixed inset-0 z-[80] overflow-y-auto bg-black/82 px-4 py-6 backdrop-blur-md sm:px-6 lg:px-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+        >
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.98 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: 24, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className={`relative mx-auto my-6 w-full max-w-6xl rounded-[34px] border p-6 shadow-2xl ${isDark ? "border-white/10 bg-[#0b0b0f] text-white" : "border-black/10 bg-[#f7f7f4] text-zinc-950"}`}
+            className="relative mx-auto my-3 w-full max-w-[1460px]"
           >
-            <button type="button" onClick={onClose} className={`absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-full ${isDark ? "border border-white/10 bg-white/6 text-white" : "border border-black/10 bg-white text-zinc-900"}`}>
+            <button
+              type="button"
+              onClick={onClose}
+              className="absolute right-4 top-4 z-[4] inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white shadow-lg backdrop-blur-md transition hover:bg-black/40"
+              aria-label="Close project detail"
+            >
               <X className="h-4 w-4" />
             </button>
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-              <div>
-                <a href={project.live} target="_blank" rel="noopener noreferrer" className={`block overflow-hidden rounded-[28px] border ${isDark ? "border-white/10 bg-black/20" : "border-black/10 bg-white"}`}>
-                  <img src={project.images[imageIndex]} alt={`${project.title} detail ${imageIndex + 1}`} className="h-[320px] w-full object-contain p-4 sm:h-[440px]" />
-                </a>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  {project.images.map((item, index) => (
-                    <button
-                      key={`${project.title}-${index}`}
-                      type="button"
-                      onClick={() => setImageIndex(index)}
-                      className={`overflow-hidden rounded-2xl border p-1 ${imageIndex === index ? (isDark ? "border-white bg-white/10" : "border-zinc-950 bg-white") : isDark ? "border-white/10 bg-white/6" : "border-black/10 bg-white"}`}
-                    >
-                      <img src={item} alt={`${project.title} thumbnail ${index + 1}`} className="h-16 w-24 object-contain bg-white/80" />
-                    </button>
-                  ))}
-                </div>
+
+            <div className="relative overflow-hidden rounded-[34px] border border-white/10 bg-[#050608] shadow-[0_40px_130px_rgba(0,0,0,0.6)]">
+              <div className="absolute inset-0">
+                <img
+                  src={project.images[imageIndex]}
+                  alt={`${project.title} backdrop ${imageIndex + 1}`}
+                  className="h-full w-full scale-110 object-cover opacity-[0.18] blur-3xl"
+                  style={{ objectPosition: project.imagePosition || "center top" }}
+                />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.08),transparent_28%),linear-gradient(135deg,rgba(10,12,18,0.68),rgba(5,6,10,0.95))]" />
               </div>
 
-              <div className="space-y-6 pt-3">
-                <div>
-                  <SectionEyebrow dark={isDark}>Project Detail</SectionEyebrow>
-                  <h3 className="mt-4 text-3xl font-semibold tracking-tight">{project.title}</h3>
-                  <p className={`mt-4 text-sm leading-8 ${isDark ? "text-white/68" : "text-zinc-600"}`}>{project.summary}</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {project.categories.map((tag) => (
-                    <span key={tag} className={`rounded-full px-3 py-1 text-xs font-medium ${isDark ? "border border-white/10 bg-white/6 text-white/70" : "border border-black/10 bg-white text-zinc-600"}`}>{tag}</span>
-                  ))}
-                </div>
-                <div className="grid gap-5">
-                  <div>
-                    <div className={`text-[11px] font-medium uppercase tracking-[0.2em] ${isDark ? "text-white/45" : "text-zinc-400"}`}>Challenge</div>
-                    <p className={`mt-2 text-sm leading-8 ${isDark ? "text-white/68" : "text-zinc-600"}`}>{project.problem}</p>
+              <div className="relative p-4 sm:p-6 lg:p-6">
+                <div className="mb-5 hidden flex-wrap items-center justify-between gap-3 lg:flex">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/55">
+                      Project Detail
+                    </span>
+                    <span className="rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/55">
+                      {String(imageIndex + 1).padStart(2, "0")} / {String(project.images.length).padStart(2, "0")}
+                    </span>
                   </div>
-                  <div>
-                    <div className={`text-[11px] font-medium uppercase tracking-[0.2em] ${isDark ? "text-white/45" : "text-zinc-400"}`}>Solution</div>
-                    <p className={`mt-2 text-sm leading-8 ${isDark ? "text-white/68" : "text-zinc-600"}`}>{project.changed}</p>
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white transition hover:bg-white/[0.1]"
+                  >
+                    Visit live project
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+
+                <div className="hidden lg:grid lg:grid-cols-[minmax(0,1.24fr)_minmax(360px,0.76fr)] lg:items-stretch lg:gap-6">
+                  <div
+                    className="group/carousel relative min-h-[640px] overflow-hidden rounded-[30px] border border-white/10 bg-black shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                    onMouseEnter={() => setIsCarouselPaused(true)}
+                    onMouseLeave={() => setIsCarouselPaused(false)}
+                    onFocusCapture={() => setIsCarouselPaused(true)}
+                    onBlurCapture={() => setIsCarouselPaused(false)}
+                  >
+                    <img
+                      src={project.images[imageIndex]}
+                      alt={`${project.title} detail ${imageIndex + 1}`}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      style={{ objectPosition: project.imagePosition || "center top" }}
+                    />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,4,9,0.02)_0%,rgba(2,4,9,0.08)_52%,rgba(2,4,9,0.2)_100%)]" />
+                    {renderCarouselControls(false)}
                   </div>
-                  <div>
-                    <div className={`text-[11px] font-medium uppercase tracking-[0.2em] ${isDark ? "text-white/45" : "text-zinc-400"}`}>Outcome</div>
-                    <p className={`mt-2 text-sm leading-8 ${isDark ? "text-white/68" : "text-zinc-600"}`}>{project.outcome}</p>
+
+                  <div className="flex min-h-[640px] flex-col overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(10,12,18,0.64),rgba(5,7,12,0.88))] p-7 text-white shadow-[0_24px_70px_rgba(0,0,0,0.24)] backdrop-blur-xl">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/40">Featured project</div>
+                        <h3 className="mt-4 text-[2.2rem] font-semibold leading-[1.02] tracking-tight text-white">{project.title}</h3>
+                      </div>
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                        <ProjectCategoryIcon category={project.categories[0]} className="h-3 w-3" />
+                        {project.categories[0]}
+                      </div>
+                    </div>
+
+                    <p className="mt-6 text-[15px] leading-8 text-white/70">{project.summary}</p>
+
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {project.categories.map((tag) => (
+                        <span key={tag} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/72">
+                          <ProjectCategoryIcon category={tag} className="h-3 w-3" />
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-8 flex-1 space-y-7 overflow-y-auto pr-1">
+                      <div className="border-t border-white/8 pt-5 first:border-t-0 first:pt-0">
+                        <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/38">Challenge</div>
+                        <p className="mt-3 text-sm leading-8 text-white/68">{project.problem}</p>
+                      </div>
+                      <div className="border-t border-white/8 pt-5">
+                        <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/38">What changed</div>
+                        <p className="mt-3 text-sm leading-8 text-white/68">{project.changed}</p>
+                      </div>
+                      <div className="border-t border-white/8 pt-5">
+                        <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/38">Outcome</div>
+                        <p className="mt-3 text-sm leading-8 text-white/68">{project.outcome}</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <a href={project.live} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
-                  Visit project
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+
+                <div className="space-y-4 lg:hidden">
+                  <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(8,10,16,0.96),rgba(6,8,12,0.98))] shadow-[0_24px_80px_rgba(0,0,0,0.34)]">
+                    <div
+                      className="group/carousel relative h-[380px] overflow-hidden border-b border-white/10 bg-black sm:h-[440px]"
+                      onMouseEnter={() => setIsCarouselPaused(true)}
+                      onMouseLeave={() => setIsCarouselPaused(false)}
+                      onFocusCapture={() => setIsCarouselPaused(true)}
+                      onBlurCapture={() => setIsCarouselPaused(false)}
+                    >
+                      <img
+                        src={project.images[imageIndex]}
+                        alt={`${project.title} mobile detail ${imageIndex + 1}`}
+                        className="absolute inset-0 h-full w-full object-cover"
+                        style={{ objectPosition: project.imagePosition || "center top" }}
+                      />
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,8,14,0.05)_0%,rgba(6,8,14,0.12)_54%,rgba(6,8,14,0.32)_100%)]" />
+                      {renderCarouselControls(true)}
+                    </div>
+
+                    <div className="space-y-6 p-5 text-white">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/40">Project Detail</div>
+                          <h3 className="mt-3 text-[1.95rem] font-semibold leading-[1.03] tracking-tight text-white">{project.title}</h3>
+                        </div>
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.05] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/88"
+                        >
+                          Live
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/64">
+                          {String(imageIndex + 1).padStart(2, "0")} / {String(project.images.length).padStart(2, "0")}
+                        </div>
+                        <div className="flex flex-wrap justify-end gap-2">
+                          {project.categories.map((tag) => (
+                            <span key={tag} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white/72">
+                              <ProjectCategoryIcon category={tag} className="h-3 w-3" />
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <p className="text-[15px] leading-8 text-white/78">{project.summary}</p>
+
+                      <div className="space-y-6 border-t border-white/8 pt-5">
+                        <div>
+                          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/38">Challenge</div>
+                          <p className="mt-3 text-sm leading-8 text-white/68">{project.problem}</p>
+                        </div>
+                        <div>
+                          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/38">What changed</div>
+                          <p className="mt-3 text-sm leading-8 text-white/68">{project.changed}</p>
+                        </div>
+                        <div>
+                          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/38">Outcome</div>
+                          <p className="mt-3 text-sm leading-8 text-white/68">{project.outcome}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -1550,6 +2233,7 @@ function ProjectModal({ project, imageIndex, setImageIndex, onClose, isDark }) {
     </AnimatePresence>
   );
 }
+
 
 export default function PortfolioShowcase() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1640,7 +2324,7 @@ export default function PortfolioShowcase() {
   };
 
   return (
-    <div id="top" className={`min-h-screen overflow-x-hidden transition-colors duration-300 ${isDark ? "bg-[#070709] text-white" : "bg-[#f4f4f2] text-zinc-950"}`}>
+    <div className={`min-h-screen overflow-x-hidden transition-colors duration-300 ${isDark ? "bg-[#070709] text-white" : "bg-[#f4f4f2] text-zinc-950"}`}>
       <div
         className={`pointer-events-none fixed inset-0 -z-10 ${isDark ? "opacity-[0.08]" : "opacity-[0.18]"}`}
         style={{
@@ -1655,14 +2339,14 @@ export default function PortfolioShowcase() {
       <main className="pt-20">
         <HeroSection isDark={isDark} />
         <AboutSection isDark={isDark} />
-        <WorkSection activeProjectCategory={activeProjectCategory} setActiveProjectCategory={setActiveProjectCategory} filteredProjects={filteredProjects} projectCategories={projectCategories} />
+        <WorkSection activeProjectCategory={activeProjectCategory} setActiveProjectCategory={setActiveProjectCategory} filteredProjects={filteredProjects} projectCategories={projectCategories} onOpenProject={openProject} />
         <ServicesSection isDark={isDark} />
         <ExperienceSection isDark={isDark} />
         <SkillsSection isDark={isDark} activeSkillCategory={activeSkillCategory} setActiveSkillCategory={setActiveSkillCategory} filteredSkills={filteredSkills} />
         <CertificationsSection isDark={isDark} />
       </main>
 
-      <Footer isDark={isDark} />
+      <Footer isDark={isDark} />  
 
       <ProjectModal project={selectedProject} imageIndex={modalImageIndex} setImageIndex={setModalImageIndex} onClose={() => setSelectedProject(null)} isDark={isDark} />
     </div>
