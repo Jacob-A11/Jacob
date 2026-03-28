@@ -310,7 +310,7 @@ const employmentHistory = [
     role: "Senior Software Engineer",
     period: "Mar 2023 — Aug 2025",
     body:
-      "Led the development of modern eCommerce and SaaS-oriented platforms using Next.js, Python, and API-first architecture. Built scalable systems that unified product, content, and operational workflows across platforms such as BigCommerce, Sanity.io, and Shopify.",
+      "Led the development of modern eCommerce and SaaS-oriented platforms using Next.js, Python, and API-first architecture. Built scalable systems that unified product, content, and operational workflows across platforms such as WordPress, Sanity.io, and Shopify.",
   },
   {
     company: "Innovexa Software Solutions",
