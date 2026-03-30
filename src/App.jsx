@@ -2238,8 +2238,8 @@ function ProjectModal({ project, imageIndex, setImageIndex, onClose, isDark }) {
 export default function PortfolioShowcase() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    return window.localStorage.getItem("portfolio-theme") || "dark";
+    if (typeof window === "undefined") return "light";
+    return window.localStorage.getItem("portfolio-theme") || "light";
   });
   const [activeProjectCategory, setActiveProjectCategory] = useState("All");
   const [activeSkillCategory, setActiveSkillCategory] = useState("All");
