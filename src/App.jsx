@@ -100,7 +100,7 @@ const certificationImages = {
   node: "/assets/certifications/node.webp",
   aws: "/assets/certifications/aws-data-engineer.webp",
   // contentful: "/assets/certifications/contentful.webp",
-  wordpress: "/assets/certifications/wordpress-cms.webp",
+  wordpress: "/assets/certifications/wordpress.webp",
 };
 
 const fadeUp = {
@@ -112,65 +112,65 @@ const fadeUp = {
   }),
 };
 
-const services = [
-  {
-    title: "SaaS Development",
-    description:
-      "Subscription products, dashboards, admin systems, and API-connected platforms built for long-term scale.",
-    icon: Rocket,
-  },
-  {
-    title: "Headless Website Development",
-    description:
-      "Modern content and marketing websites with strong CMS structure, clean rendering, and SEO-aware delivery.",
-    icon: Globe,
-  },
-  {
-    title: "eCommerce Engineering",
-    description:
-      "Storefronts, ordering flows, payments, delivery logic, and commerce experiences designed around usability and conversion.",
-    icon: ShoppingBag,
-  },
-  {
-    title: "Backend and API Development",
-    description:
-      "Backend services, integrations, and production-minded API delivery across modern stacks.",
-    icon: Server,
-  },
-  {
-    title: "Performance and SEO Optimization",
-    description:
-      "Core Web Vitals, metadata strategy, rendering choices, and technical improvements that support discoverability and speed.",
-    icon: Zap,
-  },
-  {
-    title: "AI-Powered Features",
-    description:
-      "Practical AI product features for workflow assistance, search, automation, and smarter customer experiences.",
-    icon: BrainCircuit,
-  },
-];
+// const services = [
+//   {
+//     title: "SaaS Development",
+//     description:
+//       "Subscription products, dashboards, admin systems, and API-connected platforms built for long-term scale.",
+//     icon: Rocket,
+//   },
+//   {
+//     title: "Headless Website Development",
+//     description:
+//       "Modern content and marketing websites with strong CMS structure, clean rendering, and SEO-aware delivery.",
+//     icon: Globe,
+//   },
+//   {
+//     title: "eCommerce Engineering",
+//     description:
+//       "Storefronts, ordering flows, payments, delivery logic, and commerce experiences designed around usability and conversion.",
+//     icon: ShoppingBag,
+//   },
+//   {
+//     title: "Backend and API Development",
+//     description:
+//       "Backend services, integrations, and production-minded API delivery across modern stacks.",
+//     icon: Server,
+//   },
+//   {
+//     title: "Performance and SEO Optimization",
+//     description:
+//       "Core Web Vitals, metadata strategy, rendering choices, and technical improvements that support discoverability and speed.",
+//     icon: Zap,
+//   },
+//   {
+//     title: "AI-Powered Features",
+//     description:
+//       "Practical AI product features for workflow assistance, search, automation, and smarter customer experiences.",
+//     icon: BrainCircuit,
+//   },
+// ];
 
 const whatIDo = [
   {
     title: "Full-Stack Product Development",
     body:
-      "I build modern applications that connect clean frontend systems with reliable backend architecture, with an emphasis on product quality and maintainability.",
+      "I build modern applications that connect polished frontend systems with dependable backend architecture, with a strong focus on product quality, maintainability, and long-term usability.",
   },
   {
     title: "SaaS Platform Delivery",
     body:
-      "I develop subscription-based systems, dashboards, and operational tools with authentication, billing, analytics, and workflow support.",
+      "I develop subscription-based products, dashboards, and operational tools with authentication, billing, analytics, and workflow support built for real business use.",
   },
   {
-    title: "Headless Content Architecture",
+    title: "Headless Architecture and Commerce Systems",
     body:
-      "I work with structured content systems like Sanity, Contentful, and WordPress to support fast frontend delivery and flexible editorial workflows.",
+      "I design and build headless systems using WordPress, Sanity, and Contentful, connecting frontend experiences with commerce flows for product discovery, checkout, payment, and operational workflows while keeping performance high.",
   },
   {
-    title: "Commerce and Checkout Systems",
+    title: "AI and Search Features",
     body:
-      "I build commerce experiences that connect product discovery, content, ordering, payment, and operational workflows without sacrificing performance.",
+      "I build practical AI-powered experiences for search, workflow assistance, automation, and smarter product interactions using modern LLM integrations and structured data systems.",
   },
 ];
 
@@ -436,7 +436,7 @@ const certifications = [
   //   image: certificationImages.contentful,
   // },
   {
-    title: "Developer Certification in WordPress CMS",
+    title: "Developer Certification in WordPress",
     issuer: "CancanIT",
     image: certificationImages.wordpress,
   },
@@ -751,11 +751,11 @@ function AboutSection({ isDark }) {
           <SectionTitle
             eyebrow="About Me"
             title="Engineering that connects product clarity with strong architecture"
-            description="I am a software engineer focused on building modern digital platforms that connect strong user experience with scalable backend structure. My work spans SaaS, eCommerce systems, headless content platforms, and cloud-connected product delivery."
+            description="I'm a software engineer focused on building modern digital products that combine thoughtful user experience with scalable backend systems. My work spans SaaS platforms, commerce experiences, headless content systems, and AI-powered product features that improve search, automation, and operational efficiency."
             light={!isDark}
           />
           <p className={`max-w-xl text-sm leading-8 ${isDark ? "text-white/68" : "text-zinc-600"}`}>
-            My approach combines product thinking, performance optimization, and maintainable engineering decisions. I care about building systems that are fast, reliable, and easier to evolve over time.
+            My approach combines product thinking, performance awareness, and maintainable engineering practices. I care about building systems that are fast, reliable, and practical to evolve over time, whether that means shaping clean APIs, improving delivery workflows, or integrating AI in ways that solve real business problems.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className={`rounded-[26px] border p-5 ${isDark ? "border-white/10 bg-white/6" : "border-black/10 bg-[#f6f6f4]"}`}>
@@ -763,14 +763,14 @@ function AboutSection({ isDark }) {
                 <Code2 className="h-5 w-5" />
               </div>
               <h3 className={`font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>API-first systems</h3>
-              <p className={`mt-2 text-sm leading-7 ${isDark ? "text-white/65" : "text-zinc-600"}`}>Clean architecture across frontend, backend, payments, content, and operational workflows.</p>
+              <p className={`mt-2 text-sm leading-7 ${isDark ? "text-white/65" : "text-zinc-600"}`}>Clean architecture across frontend, backend, payments, content, data flows, and operational workflows.</p>
             </div>
             <div className={`rounded-[26px] border p-5 ${isDark ? "border-white/10 bg-white/6" : "border-black/10 bg-[#f6f6f4]"}`}>
               <div className={`mb-3 flex h-11 w-11 items-center justify-center rounded-2xl ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
                 <Database className="h-5 w-5" />
               </div>
               <h3 className={`font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>Scalable delivery</h3>
-              <p className={`mt-2 text-sm leading-7 ${isDark ? "text-white/65" : "text-zinc-600"}`}>Backend services, caching, payments, deployment strategy, and production-minded platform decisions.</p>
+              <p className={`mt-2 text-sm leading-7 ${isDark ? "text-white/65" : "text-zinc-600"}`}>Backend services, caching, infrastructure, and deployment decisions built for stable production growth.</p>
             </div>
           </div>
         </Reveal>
@@ -1020,33 +1020,33 @@ function WorkSection({ activeProjectCategory, setActiveProjectCategory, filtered
   );
 }
 
-function ServicesSection({ isDark }) {
-  return (
-    <section className={`${isDark ? "bg-[#0a0a0d]" : "bg-[#f4f4f2]"} py-24`}>
-      <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <Reveal>
-          <SectionTitle eyebrow="Services" title="What I can build for your business" description="From headless websites to SaaS platforms and API-backed workflows, I build systems that are modern, scalable, and ready for real production use." light={!isDark} />
-        </Reveal>
-        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {services.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <Reveal delay={index * 0.04} key={item.title}>
-                <div className={`h-full rounded-[28px] border p-6 shadow-[0_16px_60px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 ${isDark ? "border-white/10 bg-white/6" : "border-black/10 bg-white"}`}>
-                  <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className={`text-base font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>{item.title}</h3>
-                  <p className={`mt-3 text-sm leading-7 ${isDark ? "text-white/65" : "text-zinc-600"}`}>{item.description}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
+// function ServicesSection({ isDark }) {
+//   return (
+//     <section className={`${isDark ? "bg-[#0a0a0d]" : "bg-[#f4f4f2]"} py-24`}>
+//       <div className="mx-auto max-w-7xl px-5 sm:px-6">
+//         <Reveal>
+//           <SectionTitle eyebrow="Services" title="What I can build for your business" description="From headless websites to SaaS platforms and API-backed workflows, I build systems that are modern, scalable, and ready for real production use." light={!isDark} />
+//         </Reveal>
+//         <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+//           {services.map((item, index) => {
+//             const Icon = item.icon;
+//             return (
+//               <Reveal delay={index * 0.04} key={item.title}>
+//                 <div className={`h-full rounded-[28px] border p-6 shadow-[0_16px_60px_rgba(15,23,42,0.06)] transition-transform duration-300 hover:-translate-y-1 ${isDark ? "border-white/10 bg-white/6" : "border-black/10 bg-white"}`}>
+//                   <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
+//                     <Icon className="h-5 w-5" />
+//                   </div>
+//                   <h3 className={`text-base font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>{item.title}</h3>
+//                   <p className={`mt-3 text-sm leading-7 ${isDark ? "text-white/65" : "text-zinc-600"}`}>{item.description}</p>
+//                 </div>
+//               </Reveal>
+//             );
+//           })}
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 
 function ExperienceSection({ isDark }) {
   return (
@@ -2340,7 +2340,6 @@ export default function PortfolioShowcase() {
         <HeroSection isDark={isDark} />
         <AboutSection isDark={isDark} />
         <WorkSection activeProjectCategory={activeProjectCategory} setActiveProjectCategory={setActiveProjectCategory} filteredProjects={filteredProjects} projectCategories={projectCategories} onOpenProject={openProject} />
-        <ServicesSection isDark={isDark} />
         <ExperienceSection isDark={isDark} />
         <SkillsSection isDark={isDark} activeSkillCategory={activeSkillCategory} setActiveSkillCategory={setActiveSkillCategory} filteredSkills={filteredSkills} />
         <CertificationsSection isDark={isDark} />
