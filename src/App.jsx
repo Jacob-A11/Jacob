@@ -99,7 +99,8 @@ const certificationImages = {
   react: "/assets/certifications/react.webp",
   node: "/assets/certifications/node.webp",
   aws: "/assets/certifications/aws-data-engineer.webp",
-  contentful: "/assets/certifications/contentful.webp",
+  // contentful: "/assets/certifications/contentful.webp",
+  wordpress: "/assets/certifications/wordpress-cms.webp",
 };
 
 const fadeUp = {
@@ -349,40 +350,34 @@ const principles = [
 ];
 
 const skills = [
-  { name: "JavaScript", category: "Frontend Systems", icon: SiJavascript },
   { name: "React", category: "Frontend Systems", icon: SiReact },
   { name: "Next.js", category: "Frontend Systems", icon: SiNextdotjs },
+  { name: "JavaScript", category: "Frontend Systems", icon: SiJavascript },
   { name: "TypeScript", category: "Frontend Systems", icon: SiTypescript },
-  { name: "Vue", category: "Frontend Systems", icon: SiVuedotjs },
-  { name: "Python", category: "Backend and APIs", icon: SiPython },
+
   { name: "Node.js", category: "Backend and APIs", icon: SiNodedotjs },
+  { name: "Python", category: "Backend and APIs", icon: SiPython },
   { name: "Django", category: "Backend and APIs", icon: SiDjango },
   { name: "FastAPI", category: "Backend and APIs", icon: SiFastapi },
-  { name: "Laravel", category: "Backend and APIs", icon: SiLaravel },
-  { name: "Flask", category: "Backend and APIs", icon: SiFlask },
-  { name: "REST", category: "Backend and APIs", icon: SiSwagger },
-  { name: "RESTful API", category: "Backend and APIs", icon: SiSwagger },
+  { name: "REST API", category: "Backend and APIs", icon: SiSwagger },
+  { name: "Supabase", category: "Backend and APIs", icon: SiSupabase },
+  { name: "Redis", category: "Backend and APIs", icon: SiRedis },
   { name: "GraphQL", category: "Backend and APIs", icon: SiGraphql },
-  { name: "Supabase", category: "Platform and Delivery", icon: SiSupabase },
-  { name: "Redis", category: "Platform and Delivery", icon: SiRedis },
+  { name: "PostgreSQL", category: "Backend and APIs", icon: SiPostgresql },
+
   { name: "Docker", category: "Platform and Delivery", icon: SiDocker },
   { name: "AWS", category: "Platform and Delivery", icon: Cloud },
-  { name: "Lambda", category: "Platform and Delivery", icon: Zap },
-  { name: "CI/CD", category: "Platform and Delivery", icon: SiGithubactions },
-  { name: "Git", category: "Platform and Delivery", icon: SiGit },
   { name: "Vercel", category: "Platform and Delivery", icon: SiVercel },
-  { name: "Airflow", category: "Platform and Delivery", icon: SiApacheairflow },
-  { name: "PostgreSQL", category: "Platform and Delivery", icon: SiPostgresql },
-  { name: "MongoDB", category: "Platform and Delivery", icon: SiMongodb },
+
   { name: "Stripe", category: "Commerce and Content", icon: SiStripe },
-  { name: "Sanity", category: "Commerce and Content", icon: SiSanity },
-  { name: "Contentful", category: "Commerce and Content", icon: SiContentful },
   { name: "WordPress", category: "Commerce and Content", icon: SiWordpress },
-  { name: "BigCommerce", category: "Commerce and Content", icon: SiBigcommerce },
-  { name: "TensorFlow", category: "AI and Search", icon: SiTensorflow },
-  { name: "PyTorch Lightning", category: "AI and Search", icon: SiPytorch },
-  { name: "Scikit-learn", category: "AI and Search", icon: SiScikitlearn },
+  { name: "Sanity", category: "Commerce and Content", icon: SiSanity },
+
   { name: "OpenAI", category: "AI and Search", icon: SiOpenai },
+  { name: "Cursor", category: "AI and Search", icon: Wrench },
+  { name: "RAG", category: "AI and Search", icon: BrainCircuit },
+  { name: "Vector Search", category: "AI and Search", icon: Database },
+  { name: "LLM Integration", category: "AI and Search", icon: Workflow },
   { name: "Search Systems", category: "AI and Search", icon: Search },
 ];
 
@@ -435,10 +430,15 @@ const certifications = [
     issuer: "OpenJS",
     image: certificationImages.node,
   },
+  // {
+  //   title: "Contentful Verified Skill",
+  //   issuer: "Contentful",
+  //   image: certificationImages.contentful,
+  // },
   {
-    title: "Contentful Verified Skill",
-    issuer: "Contentful",
-    image: certificationImages.contentful,
+    title: "Developer Certification in WordPress CMS",
+    issuer: "CancanIT",
+    image: certificationImages.wordpress,
   },
 ];
 
