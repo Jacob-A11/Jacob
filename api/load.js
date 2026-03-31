@@ -136,7 +136,7 @@ export default async function handler(req, res) {
     const longitude = req.headers["x-vercel-ip-longitude"] || "Unknown";
     const timezone = req.headers["x-vercel-ip-timezone"] || "Unknown";
 
-    const subject = `Portfolio visit: ${ip} : ${country}`;
+    const subject = `Portfolio visit: ${ip} : ${city}, ${region} ${postal}, ${country}`;
 
     const html = `
       <div style="font-family:Arial,sans-serif;line-height:1.6">
