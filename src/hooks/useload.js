@@ -72,7 +72,7 @@ export function useLoad() {
       const no = getNextVisitNo();
 
       try {
-        await fetch("/api/visit-alert", {
+        await fetch("/api/load", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
