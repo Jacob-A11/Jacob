@@ -88,6 +88,9 @@ const images = {
   navify: "/assets/images/navify.webp",
   navify2: "/assets/images/navify-2.webp",
   navify3: "/assets/images/navify-3.webp",
+  takecost: "/assets/images/takecost.webp",
+  takecost2: "/assets/images/takecost-2.webp",
+  takecost3: "/assets/images/takecost-3.webp",
   totallyTotes: "/assets/images/totally-totes.webp",
   totallyTotes2: "/assets/images/totally-totes-2.webp",
   totallyTotes3: "/assets/images/totally-totes-3.webp",
@@ -230,6 +233,25 @@ const projects = [
     galleryFit: "contain",
   },
   {
+  title: "TakeCost",
+  live: "https://takecost.com/",
+  image: images.takecost,
+  images: [images.takecost, images.takecost2, images.takecost3],
+  categories: ["SaaS", "B2B", "AI"],
+  problem:
+    "Construction takeoff and estimating workflows can be slow, fragmented, and overly dependent on desktop-first tools that create friction for contractors and estimators.",
+  changed:
+    "The product experience centers on a browser-first workflow with faster drawing review, automatic scaling, estimate generation, proposal output, and AI-assisted takeoff support.",
+  stack: ["Cloud App", "Takeoff Workflows", "Estimate Builder", "Proposal Builder", "AutoScale", "AutoTake AI"],
+  outcome:
+    "The platform presents a clearer path from drawing upload to measurement, estimate creation, and proposal delivery for contractors and preconstruction teams.",
+  summary:
+    "Construction SaaS positioned around faster takeoffs, cleaner estimating workflows, and AI-assisted bidding efficiency.",
+  accent: "from-sky-300/20 via-blue-400/10 to-slate-950/95",
+  imagePosition: "center top",
+  galleryFit: "contain",
+  },
+  {
     title: "Totally Totes Moving Boxes",
     live: "https://www.totallytotesmovingboxesdfw.com/",
     image: images.totallyTotes,
@@ -303,7 +325,7 @@ const projects = [
   },
 ];
 
-const showcaseProjectTitles = ["Public Goods", "Asurint", "Rebolt", "navify by Roche", "Loop Returns"];
+const showcaseProjectTitles = ["Public Goods", "Asurint", "Rebolt", "navify by Roche", "Loop Returns", "TakeCost"];
 
 const employmentHistory = [
   {
