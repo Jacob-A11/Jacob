@@ -592,7 +592,7 @@ function Header({ isDark, theme, setTheme, menuOpen, setMenuOpen, onLogoClick })
               JA
             </div>
             <div>
-              <div className={`text-sm font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>Jacob Arevalo</div>
+              <div className={`text-sm font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>Gilbert Judkins</div>
               <div className={`text-xs ${isDark ? "text-white/55" : "text-zinc-500"}`}>Senior Software Engineer</div>
             </div>
           </button>
@@ -695,7 +695,7 @@ function HeroSection({ isDark }) {
                 textShadow: isDark ? "4px 4px 0 rgba(14,165,164,0.18)" : "4px 4px 0 rgba(14,165,164,0.22)",
               }}
             >
-              JACOB
+              Gilbert
             </h1>
             <div
               className={`mt-3 text-xl sm:text-2xl lg:text-[2.1rem] ${isDark ? "text-[#8fe3d8]" : "text-[#256b63]"}`}
@@ -714,7 +714,7 @@ function HeroSection({ isDark }) {
             Explore selected work
             <ArrowUpRight className="h-4 w-4" />
           </a>
-          <a href="https://github.com/Jacob-A11" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition hover:-translate-y-0.5 ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
+          <a href="https://github.com/Gilbert-J11" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition hover:-translate-y-0.5 ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
             <Github className="h-4 w-4" />
             GitHub
           </a>
@@ -739,7 +739,7 @@ function HeroSection({ isDark }) {
           <div className={`absolute inset-0 scale-95 rounded-full blur-3xl ${isDark ? "bg-gradient-to-br from-cyan-400/12 via-fuchsia-400/10 to-lime-300/12" : "bg-gradient-to-br from-[#43c7b0]/28 via-[#efd29a]/18 to-[#bde7df]/30"}`} />
           <div className={`relative aspect-square overflow-hidden rounded-full border p-4 shadow-[0_30px_120px_rgba(15,23,42,0.16)] ${isDark ? "border-white/10 bg-white/6" : "border-white/60 bg-white"}`}>
             <div className={`h-full w-full overflow-hidden rounded-full ${isDark ? "border border-white/10 bg-black/20" : "border border-black/5"}`}>
-              <img src={images.photo} alt="Portrait of Jacob Arevalo" className="h-full w-full object-cover" loading="eager" />
+              <img src={images.photo} alt="Portrait of Gilbert Judkins" className="h-full w-full object-cover" loading="eager" />
             </div>
           </div>
 
@@ -1864,7 +1864,7 @@ function Footer({ isDark }) {
           <div className="flex items-center gap-4">
             <img
               src={images.photo}
-              alt="Jacob Arevalo portrait"
+              alt="Gilbert Judkins portrait"
               className="h-14 w-14 rounded-2xl object-cover"
             />
             <div>
@@ -1873,7 +1873,7 @@ function Footer({ isDark }) {
                   isDark ? "text-white" : "text-zinc-950"
                 }`}
               >
-                Jacob Arevalo
+                Gilbert Judkins
               </div>
               <div
                 className={`text-sm ${
@@ -1927,7 +1927,7 @@ function Footer({ isDark }) {
 
               <div className="flex flex-wrap items-center gap-3">
                 <a
-                  href="https://github.com/Jacob-A11"
+                  href="https://github.com/Gilbert-J11"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
@@ -1959,7 +1959,7 @@ function Footer({ isDark }) {
                 isDark ? "text-white/45" : "text-zinc-500"
               }`}
             >
-              © {new Date().getFullYear()} Jacob Arevalo. All rights reserved.
+              © {new Date().getFullYear()} Gilbert Judkins. All rights reserved.
             </div>
           </div>
         </div>
@@ -2292,9 +2292,9 @@ export default function PortfolioShowcase() {
 
   useEffect(() => {
     if (typeof document === "undefined") return;
-    document.title = "Jacob Arevalo | Senior Software Engineer Portfolio";
+    document.title = "Gilbert Judkins | Senior Software Engineer Portfolio";
     const description = "Senior Software Engineer portfolio focused on SaaS, headless commerce, backend systems, frontend architecture, and AI-powered product work.";
-    const url = "https://jacob-portfolio.site";
+    const url = "https://Gilbert-portfolio.site";
     const ogImage = images.photo;
     upsertMeta("name", "description", description);
     upsertMeta("property", "og:title", document.title);
@@ -2302,7 +2302,7 @@ export default function PortfolioShowcase() {
     upsertMeta("property", "og:type", "website");
     upsertMeta("property", "og:url", url);
     upsertMeta("property", "og:image", ogImage);
-    upsertMeta("property", "og:site_name", "Jacob Arevalo Portfolio");
+    upsertMeta("property", "og:site_name", "Gilbert Judkins Portfolio");
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", document.title);
     upsertMeta("name", "twitter:description", description);
@@ -2314,10 +2314,10 @@ export default function PortfolioShowcase() {
     const ld = {
       "@context": "https://schema.org",
       "@type": "Person",
-      name: "Jacob Arevalo",
+      name: "Gilbert Judkins",
       jobTitle: "Senior Software Engineer",
       url,
-      sameAs: ["https://github.com/Jacob-A11"],
+      sameAs: ["https://github.com/Gilbert-J11"],
       knowsAbout: ["Next.js", "Python", "Node.js", "React", "SaaS development", "eCommerce development", "API development"],
     };
 
