@@ -589,7 +589,7 @@ function Header({ isDark, theme, setTheme, menuOpen, setMenuOpen, onLogoClick })
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6">
           <button type="button" onClick={onLogoClick} className="flex items-center gap-3 text-left">
             <div className={`flex h-10 w-10 items-center justify-center rounded-2xl text-sm font-semibold ${isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white"}`}>
-              JA
+              GJ
             </div>
             <div>
               <div className={`text-sm font-semibold ${isDark ? "text-white" : "text-zinc-950"}`}>Gilbert Judkins</div>
