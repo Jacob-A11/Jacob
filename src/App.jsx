@@ -69,7 +69,7 @@ import {
 } from "react-icons/si";
 
 const images = {
-  photo: "/assets/images/Gilbert-Judkins.jpg",
+  photo: "/assets/images/Gilbert-Judkins.webp",
   publicGoods: "/assets/images/public-goods.webp",
   publicGoods2: "/assets/images/public-goods-2.webp",
   publicGoods3: "/assets/images/public-goods-3.webp",
